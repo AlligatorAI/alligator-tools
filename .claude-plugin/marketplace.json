@@ -1,0 +1,13 @@
+{
+  "name": "alligator-ai-marketplace",
+  "owner": {
+    "name": "Alligator"
+  },
+  "plugins": [
+    {
+      "name": "alligator-ai",
+      "source": "./plugins/alligator-ai",
+      "description": "Alligator CRM Lite workflows"
+    }
+  ]
+}

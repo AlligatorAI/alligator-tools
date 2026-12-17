@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "alligator-crm": {
+      "type": "http",
+      "url": "https://alligatorcrm.com/mcp",
+      "oauth": {
+        "clientId": "alligator-mcp-claude",
+        "callbackPort": 19823,
+        "scopes": "crm:access"
+      }
+    }
+  }
+}
