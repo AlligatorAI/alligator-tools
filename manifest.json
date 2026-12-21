@@ -1,18 +1,18 @@
 {
   "name": "alligator-ai",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "files": {
     "plugins/alligator-ai/skills/alligator-decorator/SKILL.md": "e916d2a5bf24b484a674dac8be5436be695d0ea9decc6f05ac93a72003985640",
     "plugins/alligator-ai/skills/alligator-decorator/references/field-mapping.md": "d4c8d6288b522ba03212d4e588db7411afd478189e33c92760206f2108e05533",
-    "plugins/alligator-ai/skills/alligator-supplier-sku/SKILL.md": "b3066972c550ee476283d492151ebfcf0f3cdf1dd6d4339694751ec735e02e62",
+    "plugins/alligator-ai/skills/alligator-supplier-sku/SKILL.md": "1fa861e69fc163d0d8140c916bf7a36256e3af1a48069efda53460984fd5319a",
     "bin/install-alligator-ai.sh": "c34a73048c695c4f8d3e894b107625ab60e0f83bbb4d6f6acf782c465357e5aa",
     "bin/check-alligator-ai.sh": "c4383771c2b376d6879145cd779f3c69acdc48be7d4bfa0b0ffc9c766466a8a1",
     "bin/uninstall-alligator-ai.sh": "6dd47430d5a0f8d6993f14e9496ed016bef0971ac3f67cd400348b6cc5dedeea",
     "bin/check-alligator-ai.py": "21822e19eb13a42d667bddb5bfd9f27edfde2d5afb0b1ee12cac90ce1089f63e",
     "bin/alligator-ai.py": "fc6d5a420ff217e6ed1abfa19a0866b1c365a48ab33461002898fa03df98171f",
-    "README.md": "55d95d92d18dd886b3e1c7bcb2d8c32702f06c4ecedbed3305af1faefb972851",
+    "README.md": "4e5c71a9488277d7057866488f8415bbb37b76b151d739fb0063f4a3bad86a32",
     "plugins/alligator-ai/.mcp.json": "18308589d42870614c3f02f0ee9207365cb3fcd7ac7a5b090525385652fc201e",
-    "plugins/alligator-ai/.claude-plugin/plugin.json": "4947cc0b188820569cdbe1269d8491effd18c223f182ca32a7c51ccc075fadd5",
+    "plugins/alligator-ai/.claude-plugin/plugin.json": "198454fe97ade0fba340c0e853a809dafff84d88b5edfc05bdfb082b721d9ee2",
     ".claude-plugin/marketplace.json": "da6f3ae05380748cc4f652a9a4bf047acd19869c88760e51ad3d70f1a72f7876"
   }
 }

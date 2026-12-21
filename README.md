@@ -8,7 +8,7 @@ Ask your AI assistant:
 
 ## Download
 
-[Version 1.0.1](releases/alligator-ai-1.0.1.zip) · [SHA-256](releases/alligator-ai-1.0.1.zip.sha256)
+[Version 1.0.2](releases/alligator-ai-1.0.2.zip) · [SHA-256](releases/alligator-ai-1.0.2.zip.sha256)
 
 Use macOS or Linux with Python 3.9+ and the selected CLI installed. Verify the archive against a trusted SHA-256 checksum. Extract it and open its directory. Choose one command.
 
