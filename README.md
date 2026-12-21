@@ -4,11 +4,11 @@ Install the Alligator CRM decorator and supplier SKU Skills for Codex or Claude 
 
 Ask your AI assistant:
 
-> Please install the Alligator CRM AI Assistant from https://github.com/ezail333/alligator-tools. Install it at the user level, configure the MCP connection, guide me through OAuth authorization, and verify both Skills, required tools and permissions, and the connected CRM account and company.
+> Please install the Alligator CRM AI Assistant from https://github.com/AlligatorAI/alligator-tools. Install it at the user level, configure the MCP connection, guide me through OAuth authorization, and verify both Skills, required tools and permissions, and the connected CRM account and company.
 
 ## Download
 
-[Version 1.0.0](releases/alligator-ai-1.0.0.zip) · [SHA-256](releases/alligator-ai-1.0.0.zip.sha256)
+[Version 1.0.1](releases/alligator-ai-1.0.1.zip) · [SHA-256](releases/alligator-ai-1.0.1.zip.sha256)
 
 Use macOS or Linux with Python 3.9+ and the selected CLI installed. Verify the archive against a trusted SHA-256 checksum. Extract it and open its directory. Choose one command.
 
@@ -44,7 +44,7 @@ complete_decoration_source_upload, confirm_supplier_sku, create_company_factory,
 Use this option instead of the installer if you prefer plugin management. Keep the extracted directory. Avoid duplicate Alligator plugins or MCP connections.
 
 ```bash
-claude plugin marketplace add https://github.com/ezail333/alligator-tools
+claude plugin marketplace add https://github.com/AlligatorAI/alligator-tools
 claude plugin install alligator-ai@alligator-ai-marketplace --scope user
 ```
 

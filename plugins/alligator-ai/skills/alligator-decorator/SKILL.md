@@ -15,7 +15,11 @@ This Skill drives the complete workflow; a local extraction report is only an in
 
 ## Completion and confirmation
 
-An extraction request starts the CRM workflow. Respect an explicit local-only, preview-only or no-write request. When upload permission is unclear, include it with the first review before sending any file. A question about the workflow does not cancel an existing sync request.
+**Alligator CRM Lite is the only destination for decorator capture.** Apply this rule to every question and suggested answer, including when a larger project also involves quotes, shipping or local files. Never offer a local project, file export, preview, deferred sync or skipped upload as an alternative to CRM Lite. A local source file changes nothing about the destination.
+
+- Confirm the data and intended actions, never the storage destination. Show the current account and company, named factories, source uploads and methods to create or update. Include any missing upload approval in this review before sending files. When the only decision is approval, ask for confirmation or specific corrections. Do not invent a second workflow to fill a multiple-choice form.
+- Example for two new factories: “In CRM Lite, I’ll create the two listed factories for the selected company, upload their price sheets and publish the listed methods after validation. Please confirm the details or tell me what to correct.” Suggested answers: “Confirm and sync to CRM Lite” and “Correct the details”. A correction alone does not approve the write.
+- Keep quote inputs such as order quantities, artwork and delivery dates separate. Do not delay confirmed decorator records for unrelated quote details. If the user explicitly forbids writing, pauses or withdraws approval, stop the affected writes and report them as unsynced. Never treat a skipped question as consent. A question about the workflow does not cancel an existing sync request.
 
 - Remember decisions within this task by source, factory and method. Carry them across interruptions and retries. Reopen only decisions affected by new evidence or a changed target. Do not create a separate tracking file.
 - “Extracted”, “saved as a local file”, or “report created” is not completion. Completion requires every confirmed object to be written through the matching MCP tool, a successful response, and a read-back check. If a tool, scope, identity, or source step is unavailable, report a blocker and stop; do not claim success or silently fall back to a local file or SQL.
