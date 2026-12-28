@@ -50,6 +50,7 @@ Reuse the existing Project when resuming. Check `get_project_pricing` for a matc
 ## Gate route data before saving a SKU or creating a Product
 
 Determine the intended route before confirming a newly captured SKU.
+Keep all published product price tables and supplier decoration methods during capture, including for third-party work. Apply only the selected route's costs to the quote.
 
 - `SUPPLIER_DECORATED` requires a current supplier-decorated Standard price grid with at least one quantity and amount, or a supplier method backed by that product price source.
 - `BLANK` and `THIRD_PARTY_DECORATED` require a current blank Standard price grid with at least one quantity and amount.

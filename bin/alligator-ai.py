@@ -14,7 +14,7 @@ PLUGIN = PACKAGE / "plugins/alligator-ai"
 SERVER = "alligator-crm"
 URL = "https://alligatorcrm.com/mcp"
 FILES = ("alligator-decorator/SKILL.md", "alligator-decorator/references/field-mapping.md",
-         "alligator-supplier-sku/SKILL.md", "alligator-project-pricing/SKILL.md")
+         "alligator-supplier-sku/SKILL.md", "alligator-supplier-sku/pcna.py", "alligator-project-pricing/SKILL.md")
 
 
 def digest(data):
