@@ -67,7 +67,7 @@ Call `get_product_pricing_options(skuId)` before asking. Use exact returned choi
 
 | Ask only when needed | What to send in `selection` |
 | --- | --- |
-| “How many do you need? Would you like to compare other quantities?” | `quantity` is the actual order. Optional `quantities` are separate comparison columns. Never add the columns together. |
+| “How many do you need? Would you like to compare other quantities?” | `quantity` is the actual order. Omit `quantities` unless the user explicitly requests manual comparison quantities. When omitted, the server uses the saved pricing owner's published tiers automatically. For `THIRD_PARTY_DECORATED`, those tiers must come from the selected Decorator method's `decorators[].grids`; for supplier routes they come from the SKU price grid. If the user explicitly requests comparison quantities, send them as separate columns and never add them to the ordered quantity. |
 | “Which color? How many of each size?” | Use `color`. When multiple sizes are available, collect `sizes` as distinct `{size, quantity}` entries totaling the order, even for equal prices. One size can be filled automatically. Preserve leading zeros in ZIPs. |
 | “Would you like these blank, decorated by the supplier, or sent to a print shop?” | Offer only the returned `routes` that fit. Explain `suggestedRoute`. Use a known preference. For `BLANK` omit locations, method and reorder. |
 | “Where does the artwork go? Is this a repeat order?” | For `SUPPLIER_DECORATED`, use the SKU's `supplierMethods` and allowed locations. Set `locations[].supplierMethod` to the exact name. Use the SKU's included decoration when no method is required. Never attach an independent factory. |
