@@ -1,6 +1,6 @@
 ---
 name: alligator-project-pricing
-description: Guide a user through an Alligator Lite pricing project, adding saved supplier SKUs, choosing quantities, variants, decoration, fees and shipping, previewing and saving drafts, and confirming a quote. Use for a customer estimate, repricing a product, resuming a project, or reviewing quote versions in Lite or CRM. Use alligator-supplier-sku for supplier capture and alligator-decorator for factory price sheets.
+description: Start or resume an Alligator Lite pricing project, inspect missing supplier, SKU, product and decorator data, route each gap to the matching capture skill, then return to product pricing, shipping, draft saving and quote confirmation. Use for a customer estimate, repricing a product, resuming a project, or reviewing quote versions in Lite or CRM. Use alligator-supplier-sku for supplier identity, shared data and supplier products, and alligator-decorator for factory price sheets.
 ---
 
 # Project pricing
@@ -13,6 +13,30 @@ Start from what the user has already said. Read known values first. Ask one shor
 2. **History in either product**. Locate the project or deal with `find_deals(keyword)` when needed. Use `list_quote_versions(projectId)`, then `get_quote_version(projectId, versionId)` with the selected entry's ID. Read frozen lines, charges, currency and total. Preserve missing historical details. Never reprice history. A CRM account can only review quote history in this workflow. Stop after the requested readback.
 3. **Automatic pricing** requires LITE, `crm:access`, `LITE_AUTOMATIC_PRICING` and the corresponding live tools. If unavailable, explain the missing capability and help reconnect or update the client. Never bypass a restriction with another account, a generic Deal write or a web write.
 4. Separate review, preview, draft saving and formal confirmation. A request for an estimate alone authorizes no creation, update, deletion, publication or carrier call. When a preview needs a new record, explain that first and obtain approval. If declined, show available options without creating anything.
+
+## Enter from a quote request and fill missing prerequisites
+
+Users may start here without completing the capture phase. Treat the two phases as separate but resumable:
+
+```text
+capture supplier / SKU / decorator data
+              ↓
+project and product quote
+```
+
+Do not create a project or product merely because a supplier, SKU or decorator was captured. Conversely, when the user asks for a quote directly, inspect the current records and route only the missing prerequisites below. After each capture Skill returns, read the saved record back, preserve its record ID and version, and resume at the first blocked pricing step. Never create a duplicate to continue.
+
+| Gap found while starting a quote | Route to | Required return condition |
+| --- | --- | --- |
+| Supplier identity, shared fees or ordering policy is missing or stale | `alligator-supplier-sku` | Complete its supplier identity and supplier-wide data steps first. Read the supplier profile and company rules back with their evidence and review state, then continue to SKU capture. |
+| A supplier product is needed for a supplier-decorated route, but no saved SKU matches | `alligator-supplier-sku` | The exact supplier and product SKU is normalized, saved or deliberately left unconfirmed, then read back with its ID and version. |
+| A third-party decorator or its published process and price sheet is missing | `alligator-decorator` | The factory and the selected method are read back with `status=PUBLISHED` and the published method version. |
+| Project is missing | Continue here | Confirm the client and project name, create the project, then read its context and address versions. |
+| Product is missing but a saved SKU is available | Continue here | Confirm route and quantity, call `add_project_product`, then read the new product and version. |
+| Third-party product has only a web source and no saved SKU | `alligator-supplier-sku` only when the source is a supplier catalog and a reusable SKU can be identified. Do not invent a SKU. | If the product remains SKU-less, report the current MCP limitation because `add_project_product` requires `skuId` and no manual-product MCP tool is available. Do not claim that Product creation or automatic pricing succeeded. |
+| Destination or decorator ZIP, packaging, or other freight fact is missing | Continue here | Ask only for the affected product or project field. Keep freight pending until the server reports complete, verified shipping inputs. |
+
+Keep approvals separate. Capturing a supplier or decorator does not approve project creation, product creation, carrier usage, draft saving or final quote confirmation. A product link is useful when the product is missing, but it is not required when a matching saved SKU already exists. A request that only asks to capture a supplier, SKU or decorator ends after that capture workflow and must not create a project.
 
 ## Keep approvals and retries distinct
 

@@ -10,7 +10,7 @@ bash bin/install-alligator-ai.sh --client both
 
 Sign in to Alligator CRM in your browser and approve `crm:access`. The same scope is available to CRM and Lite accounts. Never share tokens. The CLI manages sign-in. If authorization stops, repeat the command. Use /mcp to authenticate if CLI login is unavailable.
 
-The installer adds alligator-decorator for factory price sheets, alligator-supplier-sku for supplier websites and alligator-project-pricing for the Project → Product → quote workflow. Codex uses ~/.agents/skills and Claude Code uses ~/.claude/skills or its configured directory. Open a fresh session. Check for older project-local copies if discovery differs across projects.
+The installer adds alligator-decorator for factory price sheets, alligator-supplier-sku for supplier identity, supplier-wide data and supplier websites, and alligator-project-pricing for the Project → Product → quote workflow. The pricing skill can start from a quote request, route missing prerequisites to the capture skills and resume after readback. Codex uses ~/.agents/skills and Claude Code uses ~/.claude/skills or its configured directory. Open a fresh session. Check for older project-local copies if discovery differs across projects.
 
 ## Verify, update or uninstall
 
