@@ -7,7 +7,7 @@
     {
       "name": "alligator-ai",
       "source": "./plugins/alligator-ai",
-      "description": "Decorator and supplier SKU workflows for CRM and Lite accounts"
+      "description": "Alligator workflows for CRM and Lite accounts"
     }
   ]
 }

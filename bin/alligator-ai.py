@@ -14,7 +14,7 @@ PLUGIN = PACKAGE / "plugins/alligator-ai"
 SERVER = "alligator-crm"
 URL = "https://alligatorcrm.com/mcp"
 FILES = ("alligator-decorator/SKILL.md", "alligator-decorator/references/field-mapping.md",
-         "alligator-supplier-sku/SKILL.md")
+         "alligator-supplier-sku/SKILL.md", "alligator-project-pricing/SKILL.md")
 
 
 def digest(data):
@@ -65,7 +65,8 @@ def prepare(client, action):
             if key in old["hashes"]:
                 (root / key).unlink(missing_ok=True)
         state.unlink()
-        for directory in ("alligator-decorator/references", "alligator-decorator", "alligator-supplier-sku"):
+        for directory in ("alligator-decorator/references", "alligator-decorator", "alligator-supplier-sku",
+                          "alligator-project-pricing"):
             try:
                 (root / directory).rmdir()
             except OSError:
