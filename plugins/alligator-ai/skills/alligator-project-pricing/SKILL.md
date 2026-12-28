@@ -84,14 +84,18 @@ Generate an opaque `requestKey` for each newly approved operation (8–128 lette
 
 Call `get_product_pricing_options(skuId)` before asking. Use exact returned choices. Reread with `color` when `needsColor` is true, and with `methodVersionId` when selecting a published method. Recheck SKU version after each lookup.
 
+Use the actual order quantity even between published breaks. The engine checks product and decoration tables independently. A single 72 followed by 144 covers 72–143. An explicit 72–120 leaves 121–143 unpriced. Keep the last start open unless the source gives an end. Do not round the order to a break or fill a gap with another rate.
+
 | Ask only when needed | What to send in `selection` |
 | --- | --- |
 | “How many do you need? Would you like to compare other quantities?” | `quantity` is the actual order. Omit `quantities` unless the user explicitly requests manual comparison quantities. When omitted, the server uses the saved pricing owner's published tiers automatically. For `THIRD_PARTY_DECORATED`, those tiers must come from the selected Decorator method's `decorators[].grids`; for supplier routes they come from the SKU price grid. If the user explicitly requests comparison quantities, send them as separate columns and never add them to the ordered quantity. |
 | “Which color? How many of each size?” | Use `color`. When multiple sizes are available, collect `sizes` as distinct `{size, quantity}` entries totaling the order, even for equal prices. One size can be filled automatically. Preserve leading zeros in ZIPs. |
 | “Would you like these blank, decorated by the supplier, or sent to a print shop?” | Offer only the returned `routes` that fit. Explain `suggestedRoute`. Use a known preference. For `BLANK` omit locations, method and reorder. |
 | “Where does the artwork go? Is this a repeat order?” | For `SUPPLIER_DECORATED`, use the SKU's `supplierMethods` and allowed locations. Set `locations[].supplierMethod` to the exact name. Use the SKU's included decoration when no method is required. Never attach an independent factory. |
-| “Which shop and process? What goes on the front and back?” | For `THIRD_PARTY_DECORATED`, use `find_decoration_methods(keyword)` and `get_decoration_method(methodVersionId)`. Send one published `versionId` as `methodVersionId` for all locations. Use `decorators[].grids` from the options response. Never assume a factory. |
+| “Which shop should do the decoration?” | For `THIRD_PARTY_DECORATED`, use `find_decoration_methods(keyword)` and `get_decoration_method(methodVersionId)`. After the shop is chosen, reuse its only matching published process. Ask which process to use if several match. Send one published `versionId` as `methodVersionId` for all locations. Read `decorators[].grids` from the options response. |
 | “How many ink colors are in each design?” | Send a `location` per design. For the selected axis use `colors`, `stitches`, `pieces`, `sizeOption` from the menu, or both `widthIn` and `heightIn` for `sq_in`. For `none` omit units. Send artwork colors only. The engine applies any dark underbase to the print and screen counts. Use `dark` or `reorder` only when verified. |
+
+Use a confirmed location and artwork specification for each design. Never infer either from notes, the supplier's first location, an old blank row's default of one color, or another design. If both are missing, ask “Where should the artwork go, and how many ink colors does it use?” If only one is missing, ask only for that detail. Keep any verified product cost visible while decoration is pending.
 
 Example for an existing project with 60 black polos and two locations. If the user already gave artwork colors and the shop, ask “How should we split the 60 polos across sizes?” After the answer, check the total and continue. Do not ask for seven screens or additional dark colors.
 
