@@ -7,6 +7,10 @@ description: Capture supplier-wide data and product SKUs in Alligator CRM for CR
 
 For CRM identity checks, show only public `ACC_` and `ORG_` references. Never display legacy numeric account or company IDs. Treat these references as opaque labels, never as authorization.
 
+## Follow the user's communication language
+
+Use the user's explicit language setting when one is provided. Otherwise use the predominant natural language of the user's latest request. If the user communicates in Chinese, reason through the capture workflow and reply in Chinese. If the user communicates in English, reason through the capture workflow and reply in English. For mixed input, follow an explicit setting first, then the dominant request language. Keep product names, URLs, IDs, source quotations and structured values in their original form. This rule controls the agent's conversation and explanations. It does not translate supplier evidence or change product UI strings, API field names or saved source text.
+
 CRM owns identity, account isolation, validation, version checks, source comparison, price calculation, review status, and persistence. This skill reads supplier websites and asks the user to resolve actual evidence conflicts. Never infer a missing charge, price, account term, or approval status.
 
 Use the authenticated Alligator CRM MCP connection provided by the installer or plugin. Call `get_current_account` first and require `crm:access` for the current CRM or Lite account. If unavailable, ask the user to reconnect from the current client’s `/mcp` screen. Do not use another account or local credentials.
