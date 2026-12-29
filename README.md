@@ -12,6 +12,12 @@ Sign in to Alligator CRM in your browser and approve `crm:access`. The same scop
 
 The installer adds alligator-decorator for factory price sheets, alligator-supplier-sku for supplier identity, supplier-wide data and supplier websites, and alligator-project-pricing for the Project → Product → quote workflow. The pricing skill can start from a quote request, route missing prerequisites to the capture skills and resume after readback. Codex uses ~/.agents/skills and Claude Code uses ~/.claude/skills or its configured directory. Open a fresh session. Check for older project-local copies if discovery differs across projects.
 
+## What happens when you ask to import
+
+Ask once, for example “Import this price sheet into CRM” or “Import this SKU and add 100 blanks to Project A.” The agent checks the target and existing data, completes the requested steps, then reads back the result. If a decision is missing, it asks about that decision and continues after your answer. It reports optional gaps with the result.
+
+Use “Preview only” to review a file or product without uploading or saving it. An estimate alone does not authorize changes. Carrier requests, draft replacement, deletion and formal quote confirmation still need separate approval. Your client's permission prompts still apply.
+
 ## Verify, update or uninstall
 
 ```bash
@@ -27,7 +33,7 @@ Ask the AI in a new session to perform this check.
 
 > Verify discovery of alligator-decorator, alligator-supplier-sku and alligator-project-pricing. Compare the Alligator CRM MCP catalog against the required tools below, ignoring client prefixes. Call only get_current_account. Report only the public ACC_ and ORG_ references (hide legacy numeric IDs), whether crm:access is granted and missing tools. If discovery is unavailable, report unverified. Do not write CRM data.
 
-complete_decoration_source_upload, confirm_supplier_sku, create_company_factory, find_deals, find_decoration_methods, find_factories, find_supplier_profiles, get_current_account, get_deal, get_deal_product, get_decoration_method, get_decoration_source_page, get_factory, get_factory_common_rules, get_factory_terms, get_quote_version, get_supplier_profile, get_supplier_sku, list_quote_versions, lookup_supplier_sku, normalize_supplier_sku, prepare_decoration_source_upload, save_factory_common_rule, save_factory_terms, save_supplier_common_rule, save_supplier_profile, search_supplier_skus, submit_supplier_identity, suggest_deal_customers, sync_decoration_method
+complete_decoration_source_upload, confirm_supplier_sku, create_company_factory, find_deals, find_decoration_methods, find_factories, find_supplier_profiles, get_current_account, get_deal, get_deal_product, get_decoration_method, get_decoration_source_page, get_factory, get_factory_common_rules, get_factory_terms, get_quote_version, get_supplier_profile, get_supplier_sku, list_quote_versions, lookup_supplier_sku, normalize_supplier_sku, preflight_decoration_method, prepare_decoration_source_upload, save_factory_common_rule, save_factory_terms, save_supplier_common_rule, save_supplier_profile, search_supplier_skus, submit_supplier_identity, suggest_deal_customers, sync_decoration_method, sync_factory_common_data
 
 For a Lite account, the check must also find these project-pricing tools:
 
