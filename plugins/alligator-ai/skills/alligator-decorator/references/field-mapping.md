@@ -12,7 +12,6 @@ Read this for `preflight_decoration_method` and `sync_decoration_method`. The MC
 
 For each requested method upload the original or reuse the verified archive, map its canonical page, and run the read-only preflight. Require at least one READY candidate for **this factory** before creating the factory or changing its profile, fees or terms. No READY candidate means no business writes. Recheck the same complete content after any edit. A separate factory-only request needs no method or placeholder.
 
-
 - Page through `find_factories` and verify candidates with `get_factory`. Reuse a matching published global or company identity. For an authorized import with no match and one unambiguous factory name, use `create_company_factory` and read back `get_factory`. Resolve competing identities before writing.
 - Read `get_factory_common_rules` and `get_factory_terms`. For new or changed data, call `sync_factory_common_data` once with `scope`, `factoryId`, `requestKey`, `profile`, `rules` and `terms`. Send contact, ordering and receiving attributes as `profile[]` entries with `ruleKey`, `ruleName`, `value` and `sourceRefs`. For factory-wide fees use `rules[]` with stable `ruleKey` and `variantKey`, `ruleType=FEE`, `payloadSchemaVersion=1` and supported pricing evidence. An identical key pair replaces that company item. Preserve conflicting existing entries until resolved. Method-specific fees stay with their method.
 - Copy the current `version`, `eqpEnabled` and `notes` into `terms` unless the user explicitly requested a change. Omit `specialCodes` to retain the encrypted value. Read back both common rules and terms. Check only whether a code exists. Never include code text in a report, common rule or method note.
@@ -49,13 +48,27 @@ For each applicable method, variant and quantity tier, identify the highest fini
 
 ## Small orders
 
-When the sheet and any necessary clarification establish a multiplier for the run price below its first quantity, keep the original first tier. Add one `gridRules` entry to that matrix. Use the exact threshold, factor and located quotation for this factory. For example, a first tier at 36 with an explicit double run price uses
+Keep the published quantity tiers. If the source specifies a price adjustment below the first tier, put one rule in that matrix's `gridRules`. Its `threshold` must equal the smallest printed quantity start, greater than 1. Reference the exact clause and its location in `sources`. At or above the threshold, use normal prices. Below it, look up the first tier while retaining the actual purchase quantity for all calculations.
+
+| Printed term | Type and numeric field | At 30 items with an $8 run rate and a 36-item first tier |
+| --- | --- | --- |
+| Double the run price | `BELOW_MINIMUM_RUN_MULTIPLIER`, `multiplier=2` | 30 × $8 × 2 = $480 |
+| Add 50% to the run price | `BELOW_MINIMUM_RUN_MULTIPLIER`, `multiplier=1.5` | 30 × $8 × 1.5 = $360 |
+| Add $2 per item | `BELOW_MINIMUM_UNIT_SURCHARGE`, `amount=2` | 30 × ($8 + $2) = $300 |
+
+For a multiplier, use a factor greater than 1. Convert a percentage increase to `1 + percent / 100`. At each location, multiply the first tier's base unit price plus any started stitch increments. With an $8 base and one $0.40 step, doubling gives $16.80 at 35 items and the normal $8.40 at 36.
 
 ```json
 {"type":"BELOW_MINIMUM_RUN_MULTIPLIER","threshold":36,"multiplier":2,"evidence":[{"sourceId":"/external/minimum","pageNumber":1,"text":"Below 36 pieces double the run price"}]}
 ```
 
-At each location, apply the factor to the first tier's base unit price plus any started stitch increments. At 35 pieces a base of $8 and one $0.40 step give $16.80 each. At 36 pieces the rate is $8.40. Setup, separate Run charges, finishing and other fees keep their own quantities and rates. Never insert a fabricated low tier. If the scope of a surcharge is ambiguous, ask only about that scope and carry the answer for the same source. Do not assume other sheets use this threshold, scope or factor. With no such rule, omit `gridRules`. Unsupported low-quantity formulas block the affected method.
+For a fixed per-item increase, use a positive `amount` in the price table's currency. Add it once per purchased item across all locations and repeat uses. Two $8 locations on 30 items cost $480 for processing plus $60 for the surcharge, or $540. “Per item” already establishes this scope.
+
+```json
+{"type":"BELOW_MINIMUM_UNIT_SURCHARGE","threshold":36,"amount":2,"evidence":[{"sourceId":"/external/minimum","pageNumber":1,"text":"Below 36 pieces add $2 per item"}]}
+```
+
+Supply only the matching numeric field, with up to six decimal places. Never repeat a small-order clause in `charges` or `rules`, invent a lower tier, or use a markup to fill an unavailable base price. Setup, separate Run charges, finishing and other fees keep their own quantities and rates. Verify the type, threshold, numeric field, evidence and absence of duplicate charges on readback. Never copy a different factory's terms. Omit `gridRules` when there is no such clause. Ask only about genuinely ambiguous scope. Stop the affected method if the stated formula cannot be represented, including a fixed fee explicitly billed per location or per order by this clause.
 
 ## Charges, rules, and spoilage
 

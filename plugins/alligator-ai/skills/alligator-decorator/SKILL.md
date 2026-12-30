@@ -27,6 +27,7 @@ Report the verified result. If blocked, name the exact step and distinguish a re
 
 - Treat amounts in uploaded decorator files as processing costs. Interpret a bare `$` as USD. Apply both without a question, including on additional pages and methods. Preserve an explicitly named currency such as CAD. Never convert amounts silently.
 - For a rate per X additional stitches, colors or other specification units, charge only above the applicable table's highest base specification. Round any partial increment up. Apply [the mapping and examples](references/field-mapping.md#additional-specification-units) before raising questions. Never ask the user to reconfirm this convention.
+- For [small orders](references/field-mapping.md#small-orders), keep the original first tier. Map double and percentage increases to a run multiplier. Map a fixed amount per item to one surcharge across all locations and repeat uses. Record the supported clause once in the applicable matrix's `gridRules`, with its original wording and region. Do not add it again as a charge. Verify one piece below the threshold and the threshold itself.
 - Ask only about unresolved business facts. For instance, quantity breaks and the billing unit of a handling fee are separate from specification increments. If the sheet says “$10 per order”, use it directly. If only “Handling $10” appears and the unit matters, ask once.
 
 ## Scope of a decorator import
