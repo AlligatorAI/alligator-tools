@@ -29,7 +29,7 @@ Review each download before installation. Use [ChatGPT Skills](https://help.open
 
 - [alligator-decorator 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.11.zip.sha256)
 - [alligator-project-pricing 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.11.zip.sha256)
-- [alligator-supplier-sku 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.11.zip.sha256)
+- [alligator-supplier-sku 1.2.12](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.12.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.12.zip.sha256)
 
 The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
