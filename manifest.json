@@ -1,6 +1,6 @@
 {
   "name": "alligator-ai",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "files": {
     "plugins/alligator-ai/skills/alligator-decorator/SKILL.md": "34ea2787ce39064d02544bffa9fe76e2ceaaa71fb8ec031386adde2a74c880bc",
     "plugins/alligator-ai/skills/alligator-decorator/references/field-mapping.md": "3f8e9677a7151eae0873aa9aa2e5dcaefae31b119c1027819edbb03c78a62cf1",
@@ -12,9 +12,9 @@
     "bin/uninstall-alligator-ai.sh": "6dd47430d5a0f8d6993f14e9496ed016bef0971ac3f67cd400348b6cc5dedeea",
     "bin/check-alligator-ai.py": "a08a37fa120d1c0a0f98866f501b8a4522fc4a2fdd0545153504742f6eda3d63",
     "bin/alligator-ai.py": "a0ea5b76a6d7355a931287697824e914cb8cb9810f6c1513ddc2e7d2c6d33df3",
-    "README.md": "b01c48d394ccdabd2c54e458b37e9ccf74eafb47a1b3bd7e9388514735c676bd",
+    "README.md": "6d2a37ec06a3e60639f82f6412bf67fc28ccb92f73b1d1c5830e816c7c0cc09c",
     "plugins/alligator-ai/.mcp.json": "18308589d42870614c3f02f0ee9207365cb3fcd7ac7a5b090525385652fc201e",
-    "plugins/alligator-ai/.claude-plugin/plugin.json": "2241adb8bbbd510b4396766cf55ccce1b1563b06a3fa54f1ddea168580b5ca8d",
+    "plugins/alligator-ai/.claude-plugin/plugin.json": "fc5567aec704581d39e69ecad94ef7ded54148b3d124d55c8a725863215f814c",
     ".claude-plugin/marketplace.json": "753d0058331a1c1b367daacbfda84ac1fad0e11298e8b97ffa2dad844f23457c"
   }
 }
