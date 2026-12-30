@@ -1,19 +1,37 @@
 # Install Alligator AI Assistant
 
-Open a **local project in Codex or Claude Code** on the computer where you want to install Alligator. The session needs access to your files and terminal. Use macOS or Linux with Python 3.9+ and the CLI for your chosen app.
-
 ## Copy installation prompt
 
-Copy the entire message below and paste it into that session. Your assistant will set up Alligator for your user account across projects. Approve any local permission requests and sign in to Alligator CRM in your browser when prompted.
+Paste this once in **ChatGPT, Claude Cowork, Codex or Claude Code**. Use a workspace that allows Alligator CRM. Sign in and approve access when prompted. Your administrator may need to enable the connector and share the Skills first.
 
 ```text
-Install or update Alligator AI Assistant for the client I’m using now.
-Follow “Installation Instructions for AI Agents” at https://github.com/AlligatorAI/alligator-tools#installation-instructions-for-ai-agents
-Check local access first. If this session can’t reach my computer, just tell me to open a local project in Codex or Claude Code and paste this same message there.
-Otherwise, download and verify the latest package, install all three Skills at user level, configure MCP, and guide me through sign-in. Run the setup yourself and continue after approvals. Verify the Skills, tools, account and company without changing CRM data. Keep the result short and tell me what still needs attention.
+Set up Alligator AI Assistant in the app I’m using now.
+In ChatGPT or Claude Cowork, use the Alligator CRM connector (https://alligatorcrm.com/mcp). Never run a local installer in these chats. If needed, prompt me to connect or sign in. If the connector is unavailable, give me one next step for this app.
+In a local Codex or Claude Code project, install or update the user-level package for this client only.
+Follow https://github.com/AlligatorAI/alligator-tools#installation-instructions-for-ai-agents
+Check alligator-decorator, alligator-supplier-sku and alligator-project-pricing. Inspect the available tools and call only get_current_account. Verify crm:access, CRM or Lite, and the public ACC_ and ORG_ references. Do not change CRM data. Continue after approvals. Tell me briefly what works and what’s still pending. Never ask for tokens or passwords.
 ```
 
-If you started in a web chat or remote workspace without access to your computer, paste the same message into a local session. You never need to paste passwords or access tokens into chat.
+## ChatGPT and Claude Cowork setup
+
+Use an existing approved connector when available. A prompt can start setup and verification. Your platform controls installation, sign-in, workspace permissions and tool approvals.
+
+| App | First-time setup for the workspace owner or authorized user | Predefined OAuth client ID |
+| --- | --- | --- |
+| [ChatGPT web](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) | In workspace settings, add a custom MCP server with OAuth, scan its tools, test it and allow access for the intended users. | `alligator-mcp-chatgpt` |
+| [Claude Cowork](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) | In Claude Connectors, add a custom connector. Choose OAuth and **Your own OAuth client**, then connect your account. | `alligator-mcp-cowork` |
+
+Use **Alligator CRM**, URL `https://alligatorcrm.com/mcp`, scope `crm:access`, public client with PKCE and no client secret. Use these settings only after the server supports the client. ChatGPT must show `https://chatgpt.com/connector_platform_oauth_redirect` and Claude must use `https://claude.ai/api/mcp/auth_callback`. If the callback differs or the app requires a secret, stop and contact the administrator.
+
+### Share the three Skills
+
+Review each download before installation. Use [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) to upload or share each Skill where supported. Enable each Skill for the target workspace. A connector alone does not install Skills.
+
+- [alligator-decorator 1.2.8](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.8.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.8.zip.sha256)
+- [alligator-project-pricing 1.2.8](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.8.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.8.zip.sha256)
+- [alligator-supplier-sku 1.2.8](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.8.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.8.zip.sha256)
+
+The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
 ## What you get
 
@@ -30,6 +48,19 @@ Ask once, for example “Import this price sheet into CRM” or “Import this S
 Use “Preview only” to review a file or product without uploading or saving it. An estimate alone does not authorize changes. Carrier requests, draft replacement, deletion and formal quote confirmation still need separate approval. Your client's permission prompts still apply.
 
 ## Installation Instructions for AI Agents
+
+Identify the active app before checking for a terminal. Ask only if the app is ambiguous.
+
+### ChatGPT or Claude Cowork
+
+1. Stay in this chat even if a sandbox or terminal is available. Use the approved Alligator CRM connector. If disconnected, offer the platform’s sign-in action. If unavailable, point to the matching setup step above and mark setup pending. Never substitute a shell command or ask for credentials.
+2. Check which of the three Skills are actually enabled. If supported, offer to install missing shared Skills through the platform. Otherwise give the next relevant Skill link. Reading instructions from GitHub does not establish installation.
+3. Inspect the connector’s tools. Call only its `get_current_account` and compare the account’s scope, product version and tool catalog against [required tools](#required-tools). Do not test writes. If the catalog is incomplete or unavailable, mark that check pending.
+4. Report only verified results and one next step. Show only public account and company references. Never expose numeric IDs, raw responses or tokens. Resume after approval if supported. If a new chat is required, use the verification prompt below.
+
+### Local Codex or Claude Code
+
+Use macOS or Linux with Python 3.9+ and the selected CLI installed.
 
 1. **Check where you are running.** Use the active session to identify Codex or Claude Code. The presence of both CLIs does not identify the active client. Ask which one only if the session is ambiguous. Use `--client both` only on explicit request.
 2. **Confirm local access before downloading.** Check for the target user's home directory, terminal, supported OS, Python 3.9+ and the selected CLI. If local access needs permission, request it through the client and resume after approval. If you can only run in a separate sandbox or remote machine, stop and say only “Open a local project in Codex or Claude Code on your computer and paste the same installation message there.” For a missing prerequisite, name it and give one next step.
