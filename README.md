@@ -27,9 +27,9 @@ Use **Alligator CRM**, URL `https://alligatorcrm.com/mcp`, scope `crm:access`, p
 
 Review each download before installation. Use [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) to upload or share each Skill where supported. Enable each Skill for the target workspace. A connector alone does not install Skills.
 
-- [alligator-decorator 1.2.10](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.10.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.10.zip.sha256)
-- [alligator-project-pricing 1.2.10](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.10.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.10.zip.sha256)
-- [alligator-supplier-sku 1.2.10](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.10.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.10.zip.sha256)
+- [alligator-decorator 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.11.zip.sha256)
+- [alligator-project-pricing 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.11.zip.sha256)
+- [alligator-supplier-sku 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.11.zip.sha256)
 
 The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
