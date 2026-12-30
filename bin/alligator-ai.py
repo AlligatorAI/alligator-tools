@@ -78,6 +78,11 @@ def prepare(client, action):
         save(state, json.dumps(dict(version=version, hashes={k: digest(v) for k, v in changes.items()})).encode())
         print(client, "skills installed", version)
     else:
+        # A matching local manifest only proves that the installed copy hasn't changed.
+        sku = "alligator-supplier-sku/SKILL.md"
+        if old["hashes"][sku] != manifest["files"]["plugins/alligator-ai/skills/" + sku]:
+            sys.exit("SKU instructions differ from this package. Check the latest distribution "
+                     "and reopen the session after updating.")
         print(client, "skills verified", old["version"])
 
 

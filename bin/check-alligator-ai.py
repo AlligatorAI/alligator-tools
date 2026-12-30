@@ -61,6 +61,9 @@ def inspect(proc):
     missing = required.difference(server["tools"])
     if missing:
         sys.exit("Missing tools: " + ", ".join(sorted(missing)) + ". Reconnect in /mcp.")
+    if "lookup_supplier_product" in server["tools"]:
+        sys.exit("Retired SKU tool lookup_supplier_product is still listed. Check the server version "
+                 "and reopen the session after the catalog updates.")
     account_id, company_id = account["accountId"], account["companyId"]
     if (type(account_id) is int and type(company_id) is int
             and account_id > 0 and company_id > 0):
