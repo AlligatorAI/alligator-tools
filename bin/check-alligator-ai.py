@@ -87,7 +87,7 @@ def inspect(proc, timeout_seconds=50):
                   detail="full")
     matches = [x for x in result["data"] if x["name"] == "alligator-crm"]
     if len(matches) != 1:
-        sys.exit("Alligator server discovery incomplete. Check the active client configuration. No login attempted.")
+        sys.exit("Alligator Pricing MCP discovery incomplete. Check the active client configuration. No login attempted.")
     server = matches[0]
     if server.get("authStatus") == "notLoggedIn":
         sys.exit(4)
@@ -160,7 +160,7 @@ def main(command=None):
             helpers = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))
             helpers["require_local_runtime"]()
             command = helpers["resolve_client"]("codex")
-        print("Independent Codex check. Current conversation verification pending.", flush=True)
+        print("Alligator Pricing MCP. Independent Codex check. Current conversation verification pending.", flush=True)
         proc = subprocess.Popen(command("app-server"), stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
                                 encoding="utf-8", errors="replace")

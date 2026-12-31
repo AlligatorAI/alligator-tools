@@ -7,7 +7,7 @@
     {
       "name": "alligator-ai",
       "source": "./plugins/alligator-ai",
-      "description": "Alligator Pricing workflows for decorators, suppliers and quotes"
+      "description": "Alligator Pricing MCP and Skills for decorators, suppliers and quotes"
     }
   ]
 }

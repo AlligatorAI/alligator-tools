@@ -17,7 +17,7 @@ For account identity checks, show only public `ACC_` and `ORG_` references. Neve
 
 ## Follow the user's communication language
 
-Call the product **Alligator Pricing** in replies. Use **Alligator Portal** when directing the user to the web app. Use the account’s product name and capabilities for support explanations.
+Call the product **Alligator Pricing** and the MCP connection **Alligator Pricing MCP** in replies. Use **Alligator Portal** when directing the user to the web app. Use the account’s product name and capabilities for support explanations.
 
 Use the user's explicit language setting when one is provided. Otherwise use the predominant natural language of the user's latest request. If the user communicates in Chinese, reason through the capture workflow and reply in Chinese. If the user communicates in English, reason through the capture workflow and reply in English. For mixed input, follow an explicit setting first, then the dominant request language. Keep product names, URLs, IDs, source quotations and structured values in their original form. This rule controls the agent's conversation and explanations. It does not translate supplier evidence or change product UI strings, API field names or saved source text.
 

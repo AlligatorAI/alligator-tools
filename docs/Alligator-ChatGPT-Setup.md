@@ -1,6 +1,6 @@
-# Set up Alligator Pricing in ChatGPT for the first time
+# Set up Alligator Pricing MCP in ChatGPT for the first time
 
-**Open [ChatGPT Plugins](https://chatgpt.com/plugins) → + → Add custom MCP server.** Alligator Pricing connects privately through your workspace. You won’t find it by searching the public plugin directory.
+**Open [ChatGPT Plugins](https://chatgpt.com/plugins) → + → Add custom MCP server.** Alligator Pricing MCP connects privately through your workspace. You won’t find it by searching the public plugin directory.
 
 You’ll connect your Alligator account, install three Skills and run a read-only check. The connection lets ChatGPT use approved account tools. The Skills guide ChatGPT through decorator pricing, supplier products and project quotes.
 
@@ -18,9 +18,9 @@ You’ll connect your Alligator account, install three Skills and run a read-onl
 
 **Can’t see the option?** In Business, an owner or administrator must create the connection. In Enterprise and Edu, an authorized developer can also create and test it. Only an owner or administrator can publish it for other members. Send your administrator this guide with the following request.
 
-> Please add Alligator Pricing as a custom MCP server in our ChatGPT workspace using the settings in Step 2. Please give me access to the connection and allow me to install the three Skills in Step 4, or share approved copies with me.
+> Please add Alligator Pricing MCP as a custom MCP server in our ChatGPT workspace using the settings in Step 2. Please give me access to the connection and allow me to install the three Skills in Step 4, or share approved copies with me.
 
-**If your administrator has already set it up**, skip the creation form. Open **Settings → Plugins**, select the workspace’s **Alligator Pricing** connection and choose **Connect**. Follow the sign-in instructions in Step 3. If you’re already connected, go to Step 4.
+**If your administrator has already set it up**, skip the creation form. Open **Settings → Plugins**, select the workspace’s **Alligator Pricing MCP** connection and choose **Connect**. Follow the sign-in instructions in Step 3. If you’re already connected, go to Step 4.
 
 ## Step 2. Enter the Alligator connection settings
 
@@ -28,7 +28,7 @@ Use these values in the custom server form. Expand the OAuth settings if needed.
 
 | Setting | Value |
 | --- | --- |
-| Name | Alligator Pricing |
+| Name | Alligator Pricing MCP |
 | Server URL | `https://alligatorcrm.com/mcp` |
 | Authentication | OAuth with a predefined public client and PKCE |
 | Client ID | `alligator-mcp-chatgpt` |
@@ -42,7 +42,7 @@ The callback is for comparison only. If ChatGPT shows a different URL or does no
 
 1. Review the warning. If you accept it, select the acknowledgment checkbox and choose **Create as a plugin**. In the older interface, select **Scan Tools**. This creates a private connection without listing Alligator in the public directory.
 2. When ChatGPT prompts you to connect, choose **Connect** if shown. Sign in on the Alligator page with the account for the intended company.
-3. Review **Use Alligator Pricing** (`crm:access`). Depending on your role, access can include creating, editing or deleting records. Approve only if you agree. Never paste your password, login code or token into chat.
+3. Review **Use Alligator Pricing MCP** (`crm:access`). Depending on your role, access can include creating, editing or deleting records. Approve only if you agree. Never paste your password, login code or token into chat.
 4. Return to ChatGPT and wait for tool discovery to finish. If you’re setting up the server, confirm that `get_current_account` appears in the tool list.
 
 **Sharing with a team?** Review which actions members may use. Test the connection privately with the prompt in Step 5. You can check the account before installing the Skills. An administrator or owner then publishes the connection to the intended members. Each member signs in to their own Alligator account.
@@ -51,18 +51,18 @@ See [OpenAI’s custom MCP setup guide](https://help.openai.com/en/articles/1258
 
 ## Step 4. Download and install all three Skills
 
-Stay in the same ChatGPT workspace. Download each ZIP separately from the table below. The files come from the [AlligatorAI repository](https://github.com/AlligatorAI/alligator-tools/tree/main/releases), version **v1.2.16**. If your administrator has shared the Skills, use those copies instead.
+Stay in the same ChatGPT workspace. Download each ZIP separately from the table below. The files come from the [AlligatorAI repository](https://github.com/AlligatorAI/alligator-tools/tree/main/releases), version **v1.2.17**. If your administrator has shared the Skills, use those copies instead.
 
 | Download | What it helps you do |
 | --- | --- |
-| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.16.zip) | Read decorator price sheets and identify charges and factory rules. |
-| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.16.zip) | Identify suppliers and capture product details, prices and SKU information. |
-| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.16.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
+| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.17.zip) | Read decorator price sheets and identify charges and factory rules. |
+| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.17.zip) | Identify suppliers and capture product details, prices and SKU information. |
+| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.17.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
 
 1. Review the source and contents of each file. Keep the original ZIP files intact.
 2. Open **Plugins → Skills** in ChatGPT. Choose **Add → Upload from your computer**.
-3. Select `alligator-decorator-1.2.16.zip`. Review the prompts and approve installation if you trust the Skill.
-4. Repeat the upload and installation for `alligator-supplier-sku-1.2.16.zip` and `alligator-project-pricing-1.2.16.zip`.
+3. Select `alligator-decorator-1.2.17.zip`. Review the prompts and approve installation if you trust the Skill.
+4. Repeat the upload and installation for `alligator-supplier-sku-1.2.17.zip` and `alligator-project-pricing-1.2.17.zip`.
 
 **Using shared copies?** Under **Skills**, open **Shared with me** or **Shared by** your workspace. Open the **…** menu for each Skill and select **Install**. Skip any Skill you already installed.
 
@@ -70,10 +70,10 @@ Stay in the same ChatGPT workspace. Download each ZIP separately from the table 
 
 ## Step 5. Verify the connection and Skills
 
-Start a new chat in the same workspace. Select **Alligator Pricing** from the available tools if needed. Paste the following message.
+Start a new chat in the same workspace. Select **Alligator Pricing MCP** from the available tools if needed. Paste the following message.
 
 ```text
-Check Alligator Pricing in ChatGPT only. Inspect the available tools and call only get_current_account. Report the account’s product name, whether crm:access is granted, and only the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are installed and available. Mark anything you cannot see as unverified. Do not show raw responses, use a terminal, upload files or change CRM data.
+Check Alligator Pricing MCP in ChatGPT only. Inspect the available tools and call only get_current_account. Report the account’s product name, whether crm:access is granted, and only the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are installed and available. Mark anything you cannot see as unverified. Do not show raw responses, use a terminal, upload files or change CRM data.
 ```
 
 ### What a successful check looks like
@@ -95,6 +95,6 @@ Check Alligator Pricing in ChatGPT only. Inspect the available tools and call on
 | Tools are missing after sign-in | Start a new chat. If tools are still missing, ask your administrator to refresh the tool list and review action permissions. |
 | ChatGPT asks for computer access | Decline the request and follow Step 1 in your browser. |
 
-## Disconnect Alligator Pricing
+## Disconnect Alligator Pricing MCP
 
-Disconnect Alligator Pricing in ChatGPT. In Alligator, open **MCP authorizations** and revoke the matching ChatGPT authorization. Manage the three installed Skills separately in ChatGPT.
+Disconnect Alligator Pricing MCP in ChatGPT. In Alligator, open **MCP authorizations** and revoke the matching ChatGPT authorization. Manage the three installed Skills separately in ChatGPT.
