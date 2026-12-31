@@ -2,38 +2,55 @@
 
 ## Copy installation prompt
 
-Paste this once in **ChatGPT or Claude Cowork**. Use a workspace that allows Alligator CRM. Sign in and approve access when prompted. Your administrator may need to enable the connector and share the Skills first.
+Choose the app where you want to use Alligator. Copy only its message into a conversation there. Approve sign-in in the app when prompted.
+
+[ChatGPT](#chatgpt) · [Claude Cowork](#claude-cowork) · [Codex and Claude Code](#codex-and-claude-code)
+
+### ChatGPT
 
 ```text
-Set up Alligator AI Assistant in the app I’m using now.
-In ChatGPT or Claude Cowork, use the Alligator CRM connector (https://alligatorcrm.com/mcp). Never run a local installer in these chats. If needed, prompt me to connect or sign in. If the connector is unavailable, give me one next step for this app.
-Check alligator-decorator, alligator-supplier-sku and alligator-project-pricing. Inspect the available tools and call only get_current_account. Verify crm:access, CRM or Lite, and the public ACC_ and ORG_ references. Do not change CRM data. Continue after approvals. Tell me briefly what works and what’s still pending. Never ask for tokens or passwords.
+Set up Alligator CRM in ChatGPT only. Stay in this chat. Do not inspect local files, run commands or request computer permissions.
+First, check for the Alligator CRM plugin. If sign-in is needed, show the native Connect action if available. Otherwise give me one clickable next step at https://chatgpt.com/plugins to find Alligator CRM. If my workspace blocks it, tell me who can enable it. Pause until connected.
+Once connected, inspect the available tools and call only get_current_account. Verify crm:access, CRM or Lite, and the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are enabled in ChatGPT. Report unverified items as pending and give one next step. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change CRM data.
 ```
+
+### Claude Cowork
+
+```text
+Set up Alligator CRM in Claude Cowork only. Use Claude Connectors even if you can access files or a terminal. Do not run commands or download Skills before connecting.
+First, check for the Alligator CRM connector and reuse it if present. If sign-in is needed, offer Connect if available. For a missing connector, link to https://claude.ai/customize/connectors and tell me to add https://alligatorcrm.com/mcp, keep the detected Claude OAuth client (CIMD), and approve sign-in. If adding it requires an owner, tell me. If Claude requires Anthropic account verification before it can reply, mark tool verification as pending. Pause until connected.
+Once connected, inspect the available tools and call only get_current_account. Verify crm:access, CRM or Lite, and the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are enabled in Claude. Downloaded files alone do not count. Report unverified items as pending and give one next step. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change CRM data.
+```
+
+If Alligator CRM is missing, see [first-time workspace setup](#chatgpt-and-claude-cowork-setup). A chat message cannot grant workspace access. If a new conversation is required after sign-in, paste the same message there.
 
 ### Codex and Claude Code
 
 ```text
-Please install or update the Alligator CRM AI Assistant (https://github.com/AlligatorAI/alligator-tools#local-codex-or-claude-code) to the latest released version at the user level for this local client only (Codex or Claude Code). Configure the MCP connection and guide me through OAuth authorization if needed. Verify all three Skills (alligator-decorator, alligator-supplier-sku, and alligator-project-pricing), the required MCP tools, and the crm:access permission. Call only get_current_account to verify the connected account and company. Report the public account and company references and any checks still pending. Do not change CRM data.
+Install, update or reconnect Alligator CRM in this local client only (Codex or Claude Code). Follow https://github.com/AlligatorAI/alligator-tools#local-codex-or-claude-code
+Run the verified user-level installer even if already installed. Request one-time approval if needed. Do not ask for Full Access. Stop if denied.
+Check the live connection now. If signed out or missing crm:access, start OAuth once, wait for my approval and verify again without asking me to request reconnection. Do not rely on cached results or retry a cancelled sign-in.
+Verify alligator-decorator, alligator-supplier-sku, alligator-project-pricing and the required tools. Call only get_current_account. Report the current product, public ACC_ and ORG_ references and any pending checks. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change CRM data.
 ```
 
 ## ChatGPT and Claude Cowork setup
 
 Use an existing approved connector when available. A prompt can start setup and verification. Your platform controls installation, sign-in, workspace permissions and tool approvals.
 
-| App | First-time setup for the workspace owner or authorized user | Predefined OAuth client ID |
+| App | First-time setup for the workspace owner or authorized user | OAuth client |
 | --- | --- | --- |
 | [ChatGPT web](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) | In workspace settings, add a custom MCP server with OAuth, scan its tools, test it and allow access for the intended users. | `alligator-mcp-chatgpt` |
-| [Claude Cowork](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) | In Claude Connectors, add a custom connector. Choose OAuth and **Your own OAuth client**, then connect your account. | `alligator-mcp-cowork` |
+| [Claude Cowork](https://claude.com/docs/connectors/custom/add-unlisted) | In Claude Connectors, add `https://alligatorcrm.com/mcp`, keep the detected OAuth settings, then sign in and approve access. | **Claude’s OAuth client (CIMD)** |
 
-Use **Alligator CRM**, URL `https://alligatorcrm.com/mcp`, scope `crm:access`, public client with PKCE and no client secret. Use these settings only after the server supports the client. ChatGPT must show `https://chatgpt.com/connector_platform_oauth_redirect` and Claude must use `https://claude.ai/api/mcp/auth_callback`. If the callback differs or the app requires a secret, stop and contact the administrator.
+Both connectors request `crm:access`. For ChatGPT, use **Alligator CRM**, URL `https://alligatorcrm.com/mcp`, and the pre-registered public OAuth client in the table. Confirm the callback is `https://chatgpt.com/connector_platform_oauth_redirect`. For a new Claude connection, only paste the URL. Keep any existing approved Claude connection. If the settings require a client secret, contact the administrator.
 
 ### Share the three Skills
 
 Review each download before installation. Use [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) to upload or share each Skill where supported. Enable each Skill for the target workspace. A connector alone does not install Skills.
 
-- [alligator-decorator 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.11.zip.sha256)
-- [alligator-project-pricing 1.2.11](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.11.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.11.zip.sha256)
-- [alligator-supplier-sku 1.2.12](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.12.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.12.zip.sha256)
+- [alligator-decorator 1.2.13](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.13.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.13.zip.sha256)
+- [alligator-project-pricing 1.2.13](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.13.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.13.zip.sha256)
+- [alligator-supplier-sku 1.2.13](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.13.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.13.zip.sha256)
 
 The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
@@ -53,11 +70,11 @@ Use “Preview only” to review a file or product without uploading or saving i
 
 ## Installation Instructions for AI Agents
 
-Identify the active app before checking for a terminal. Ask only if the app is ambiguous.
+Use the app named in the copied message. Never switch clients based on terminal access, project files or installed CLIs. If the message names no app and the target is unclear, ask once.
 
 ### ChatGPT or Claude Cowork
 
-1. Stay in this chat even if a sandbox or terminal is available. Use the approved Alligator CRM connector. If disconnected, offer the platform’s sign-in action. If unavailable, point to the matching setup step above and mark setup pending. Never substitute a shell command or ask for credentials.
+1. Stay in this chat even if a sandbox or terminal is available. Use the approved Alligator CRM connector. If disconnected, offer the platform’s sign-in action. If unavailable, link to [ChatGPT Plugins](https://chatgpt.com/plugins) or [Claude Connectors](https://claude.ai/customize/connectors) for the selected app and give the first-time setup step from the table above. Pause here until connected. Never substitute a shell command or ask for credentials.
 2. Check which of the three Skills are actually enabled. If supported, offer to install missing shared Skills through the platform. Otherwise give the next relevant Skill link. Reading instructions from GitHub does not establish installation.
 3. Inspect the connector’s tools. Call only its `get_current_account` and compare the account’s scope, product version and tool catalog against [required tools](#required-tools). Do not test writes. If the catalog is incomplete or unavailable, mark that check pending.
 4. Report only verified results and one next step. Show only public account and company references. Never expose numeric IDs, raw responses or tokens. Resume after approval if supported. If a new chat is required, use the verification prompt below.
@@ -66,16 +83,21 @@ Identify the active app before checking for a terminal. Ask only if the app is a
 
 Use macOS or Linux with Python 3.9+ and the selected CLI installed.
 
-1. **Check where you are running.** Use the active session to identify Codex or Claude Code. The presence of both CLIs does not identify the active client. Ask which one only if the session is ambiguous. Use `--client both` only on explicit request.
-2. **Confirm local access before downloading.** Check for the target user's home directory, terminal, supported OS, Python 3.9+ and the selected CLI. If local access needs permission, request it through the client and resume after approval. If you can only run in a separate sandbox or remote machine, stop and say only “Open a local project in Codex or Claude Code on your computer and paste the same installation message there.” For a missing prerequisite, name it and give one next step.
+1. **Check where you are running.** Use the specified local client. If you cannot run it here, direct the user to that client. The presence of both CLIs does not identify the active client. Ask which one only if the session is ambiguous. Use `--client both` only on explicit request.
+2. **Check the local environment.** Check the terminal, target home, OS, Python and selected CLI. A local project with restricted writes can still run an approved installation. Do not stop based on a workspace boundary or a write probe. Only if the session truly cannot reach the target machine, ask the user to open a local project there in the selected client. For a missing prerequisite, give one next step.
 3. **Verify the package.** Read `manifest.json` on [main](https://github.com/AlligatorAI/alligator-tools/tree/main) for the latest version. From the same commit, download `releases/alligator-ai-<version>.zip` and its `.zip.sha256` file to a temporary directory. Check SHA-256 before extracting. Verify the extracted version and each file against the repository manifest. Stop on any mismatch. The same-repository checksum checks integrity only.
-4. **Run setup yourself.** From the extracted package directory, run the matching command below. Skip installation if the managed version, files and connection are already current. Reuse valid authorization. Preserve modified files, links and unmanaged copies. Ask before resolving conflicts. Pause only for permissions, sign-in or a decision you cannot infer. Continue after approval without asking the user to repeat the request.
-5. **Verify without writing CRM data.** Follow [the checks below](#verify-update-or-uninstall). Compare all managed Skill files with the package manifest. Verify discovery in a fresh local session, including any project overrides. If the session cannot be refreshed here, give the short verification prompt below and mark discovery pending.
-6. **Keep the result short.** Report the package version, Skills verified out of three, MCP connection, OAuth scope, tool availability, CRM or Lite and public account/company references. Mark anything you could not verify as pending. Give one next step if needed. Never print credentials, raw account responses or numeric IDs.
+4. **Request only the access needed for setup.** Run the matching command from the verified package directory. When the sandbox restricts user-level writes, use the host’s native approval flow for that exact command. Explain that it installs three user-level Skills, configures Alligator CRM MCP and starts browser sign-in if needed.
+   - **Codex** — Request one-time command approval when available. Do not request a permanent command rule.
+   - **Claude Code** — Submit the installer through the Bash tool and use its normal permission prompt. If sandbox approval is offered, request it for this command only.
+   - **After approval** — Let the approved command finish. If it already stopped with exit 77, retry the same verified command once with the approved access. Continue to OAuth and verification without asking the user to repeat the request. Never retry a cancelled sign-in automatically.
+   - **If blocked** — Respect denial or managed policy. Never ask for Full Access, sudo, disabled safeguards or a different installation location. If the host lacks an approval action or the approved retry still fails, report the blocked step and offer the verified client-specific command for the user’s local terminal only if policy permits. Preserve links, unmanaged files and local edits.
+5. **Connect in the same run.** Always use the installer, even for a current installation. It reuses unchanged files. Wait for the live check and any browser sign-in to finish. If the installer already started OAuth, do not start another login. On a network error, cancellation or policy denial, report the problem and stop. Never use an earlier account or tool count as evidence of a live connection.
+6. **Verify without writing CRM data.** Follow [the checks below](#verify-update-or-uninstall). Compare all managed Skill files with the package manifest. Verify discovery in a fresh local session, including any project overrides. If the session cannot be refreshed here, give the short verification prompt below and mark discovery pending.
+7. **Keep the result short.** Report the package version, Skills verified out of three, MCP connection, OAuth scope, tool availability, CRM or Lite and public account/company references. Mark anything you could not verify as pending. Give one next step if needed. Never print credentials, raw account responses or numeric IDs.
 
 ### Installer commands
 
-Run one command from the verified package directory. These commands are also available for manual installation.
+Local permission approval and CRM sign-in are separate steps. The host controls approval prompts. Run one command from the verified package directory. These commands are also available for manual installation.
 
 ```bash
 bash bin/install-alligator-ai.sh --client codex
@@ -99,13 +121,13 @@ Replace codex with claude or both as needed. Install from a newer archive to upd
 
 Check with the latest package. The check compares the managed SKU instructions with this package and flags a Codex catalog that still offers the retired lookup_supplier_product tool. In the target project, start a fresh session and verify that the active SKU skill uses lookup_supplier_sku for capture and refresh. A project-local copy or an open session can still have different instructions.
 
-Codex checks the live catalog and calls only get_current_account. Exit 3 indicates that Claude Code reports Connected but still needs the session check below. Other nonzero exits mean setup is incomplete. If a client failed, retry it separately.
+The standalone check never launches a login. To reconnect, run the installer for the affected client. Codex checks the live catalog and calls only `get_current_account`. When sign-in is required, the installer runs `codex mcp login alligator-crm --scopes crm:access` once, then verifies the account again. Claude Code uses its MCP connection status and may require interactive authentication through `/mcp`. Exit 3 indicates that Claude Code reports Connected but still needs the session check below. Other nonzero exits mean setup is incomplete. If a client failed, retry it separately.
 
 If a fresh session is needed, paste this into the same local project.
 
 ```text
 Verify that alligator-decorator, alligator-supplier-sku and alligator-project-pricing are active in this project. Check my MCP tools against https://github.com/AlligatorAI/alligator-tools#required-tools
-Call only get_current_account. Report CRM or Lite, crm:access, public ACC_ and ORG_ references, and any missing or unverified items. Do not change CRM data.
+Call only get_current_account. Report CRM or Lite, crm:access, public ACC_ and ORG_ references, and any missing or unverified items. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Do not change CRM data.
 ```
 
 ## Required tools

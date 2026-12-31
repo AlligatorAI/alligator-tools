@@ -13,7 +13,9 @@ Use the user's explicit language setting when one is provided. Otherwise use the
 
 CRM owns identity, account isolation, validation, version checks, source comparison, price calculation, review status, and persistence. This Skill asks the user to resolve actual evidence conflicts after checking the sources. Never infer a missing charge, price, account term, or approval status.
 
-Use the authenticated Alligator CRM MCP connection provided by the installer or plugin. Call `get_current_account` first and require `crm:access` for the current CRM or Lite account. If unavailable, ask the user to reconnect from the current client’s `/mcp` screen. Do not use another account or local credentials.
+Use the authenticated Alligator CRM MCP connection in the current client. Call `get_current_account` first and require `crm:access` for the current CRM or Lite account. For Claude Code, reconnect from `/mcp`. For other clients, use their native Connect action. Do not use another account or local credentials.
+
+If the connector is unavailable in Claude chat or Cowork, guide the user to [Claude Connectors](https://claude.ai/customize/connectors). Reuse an existing connection or add `https://alligatorcrm.com/mcp` with the detected Claude OAuth client (CIMD). Have the user sign in and approve access in the browser, then call `get_current_account` before proceeding.
 
 ## OneSource supplier codes
 

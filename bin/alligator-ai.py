@@ -1,5 +1,6 @@
 """User-level installation. Only manage explicitly owned files."""
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -21,11 +22,47 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def save(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
-        f.write(data)
-    os.replace(f.name, path)
+def save_all(changes):
+    # Stage every write first. A blocked directory must not leave untracked Skill files.
+    pending = {}
+    previous = {}
+    applied = []
+    try:
+        for path, data in changes.items():
+            previous[path] = path.read_bytes() if path.exists() else None
+            if previous[path] == data:
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+                pending[path] = Path(f.name)
+                f.write(data)
+        for path, temp in pending.items():
+            os.replace(temp, path)
+            applied.append(path)
+    except OSError:
+        for path in reversed(applied):
+            if path.is_symlink() or path.read_bytes() != changes[path]:
+                sys.exit("Installation interrupted. Review changed files before retrying.")
+            if previous[path] is None:
+                path.unlink()
+            else:
+                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+                    pending[path] = Path(f.name)
+                    f.write(previous[path])
+                os.replace(f.name, path)
+        raise
+    finally:
+        for temp in pending.values():
+            temp.unlink(missing_ok=True)
+
+
+def check_local_access(result):
+    # Never echo CLI diagnostics, which may include private configuration.
+    if result.returncode and re.search(
+            r"\b(?:EACCES|EPERM|EROFS)\b|operation not permitted|read-only file system|"
+            r"permission denied(?:\s*$|: /| /| \(os error 13\))",
+            result.stderr + result.stdout, re.I):
+        raise PermissionError()
 
 
 def prepare(client, action):
@@ -73,9 +110,9 @@ def prepare(client, action):
                 pass
         print(client, "skills removed. Shared MCP configuration and authorization preserved.")
     elif action == "install":
-        for key, data in changes.items():
-            save(root / key, data)
-        save(state, json.dumps(dict(version=version, hashes={k: digest(v) for k, v in changes.items()})).encode())
+        updates = {root / key: data for key, data in changes.items()}
+        updates[state] = json.dumps(dict(version=version, hashes={k: digest(v) for k, v in changes.items()})).encode()
+        save_all(updates)
         print(client, "skills installed", version)
     else:
         # A matching local manifest only proves that the installed copy hasn't changed.
@@ -91,6 +128,7 @@ def status(client):
     if client == "codex":
         args.append("--json")
     result = subprocess.run(args, capture_output=True, text=True, timeout=45)
+    check_local_access(result)
     if result.returncode:
         if re.search(r"no .*server .*found|no server named|not found|does not exist",
                      result.stderr + result.stdout, re.I):
@@ -106,7 +144,12 @@ def status(client):
     else:
         fields = dict(line.strip().split(": ", 1) for line in result.stdout.splitlines() if ": " in line)
         if fields.get("URL") == URL and fields.get("Scope", "").lower().startswith("user"):
-            return "connected" if "Connected" in fields.get("Status", "") else "configured"
+            state = fields.get("Status", "")
+            if re.fullmatch(r"[^a-zA-Z]*connected", state, re.I):
+                return "connected"
+            if re.search(r"needs authentication|not logged in|authentication required|token expired", state, re.I):
+                return "login-required"
+            sys.exit("Claude Code could not verify MCP connectivity. Check /mcp and the network.")
     sys.exit("Conflicting or disabled alligator-crm configuration. No changes made.")
 
 
@@ -121,7 +164,10 @@ def connect(client, current, install):
             if config["url"] != URL:
                 sys.exit("Unexpected MCP URL.")
             args = ["add-json", "--scope", "user", SERVER, json.dumps(config)]
-        subprocess.run([client, "mcp", *args], check=True)
+        registration = subprocess.run([client, "mcp", *args], capture_output=True, text=True)
+        check_local_access(registration)
+        if registration.returncode:
+            sys.exit("MCP registration failed. Check the client configuration before signing in.")
         current = status(client)
         if current == "absent":
             sys.exit("MCP registration failed.")
@@ -133,11 +179,17 @@ def connect(client, current, install):
         elif current == "connected":
             print("Claude connected. Open a new session and follow README.md to verify tools and identity.")
             return 3
-        if attempt or not install:
-            sys.exit("Sign in via /mcp and retry the check.")
-        print("Approve crm:access in your browser.", flush=True)
+        if not install:
+            sys.exit(f"Sign-in required. Run bash bin/install-alligator-ai.sh --client {client} to reconnect.")
+        if attempt:
+            sys.exit("Sign-in incomplete. Check crm:access in /mcp. No further login will be attempted.")
+        print(f"{client}: starting OAuth. Approve crm:access in your browser to continue.", flush=True)
         scopes = ["--scopes", "crm:access"] if client == "codex" else []
-        subprocess.run([client, "mcp", "login", SERVER, *scopes], check=True)
+        login = subprocess.run([client, "mcp", "login", SERVER, *scopes])
+        if login.returncode:
+            if client == "claude":
+                sys.exit("Claude Code sign-in incomplete. If CLI login is unavailable, open /mcp and authenticate alligator-crm.")
+            sys.exit("Codex sign-in incomplete. No further login will be attempted.")
         current = status(client)
 
 
@@ -150,21 +202,31 @@ def main():
     with tempfile.TemporaryDirectory() as clean:
         os.chdir(clean)
         for client in (["codex", "claude"] if args.client == "both" else [args.client]):
-            if args.action != "uninstall":
-                current = status(client)
-            prepare(client, args.action)
-            if args.action != "uninstall":
-                result = connect(client, current, args.action == "install")
-                if result not in (0, 3):
-                    return 1
-                code = max(code, result)
+            try:
+                step = "MCP configuration lookup"
+                if args.action != "uninstall":
+                    current = status(client)
+                step = "user-level Skill files"
+                prepare(client, args.action)
+                if args.action != "uninstall":
+                    step = "MCP registration" if current == "absent" else "MCP client access"
+                    result = connect(client, current, args.action == "install")
+                    if result not in (0, 3):
+                        return 1
+                    code = max(code, result)
+            except OSError as exc:
+                if args.action != "install" or not (isinstance(exc, PermissionError) or exc.errno == errno.EROFS):
+                    raise
+                print(f"{client}: local permission required for {step}. "
+                      f"If allowed, request one-time approval in the host for "
+                      f"bash bin/install-alligator-ai.sh --client {client}. "
+                      "Continue only after approval. Stop if denied.", file=sys.stderr)
+                return 77
     return code
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except subprocess.CalledProcessError:
-        sys.exit("MCP setup incomplete. Complete authorization and retry installation.")
     except (OSError, KeyError, ValueError, subprocess.TimeoutExpired) as error:
         sys.exit("Check client availability, package and permissions: " + type(error).__name__)

@@ -23,6 +23,25 @@ def timeout(*args):
     raise TimeoutError()
 
 
+def connection_error(error):
+    # Only an explicit authentication failure can start a browser sign-in.
+    # A transport error, denied action or billing restriction cannot be fixed by login.
+    details = error if isinstance(error, dict) else {}
+    nested = details.get("data")
+    codes = [details.get("code"), details.get("error")]
+    if isinstance(nested, dict):
+        codes.extend([nested.get("code"), nested.get("error")])
+    message = str(details.get("message", error if isinstance(error, str) else ""))
+    if "MCP_BILLING_ACCESS_REQUIRED" in codes or "MCP_BILLING_ACCESS_REQUIRED" in message:
+        sys.exit("CRM access requires a billing review. Sign-in was not retried.")
+    if any(code in ("MCP_TOKEN_REQUIRED", "MCP_SCOPE_REQUIRED", "invalid_token", "invalid_grant",
+                    "notLoggedIn") for code in codes) or re.search(
+            r"\b(?:not logged in|authentication required|invalid_token|MCP_TOKEN_REQUIRED|"
+            r"access token (?:has )?expired|token expired|invalid_grant)\b", message, re.I):
+        sys.exit(4)
+    sys.exit("Live account check failed. Check connectivity and server availability. No login attempted.")
+
+
 def inspect(proc):
     def call(i, method, **params):
         proc.stdin.write(json.dumps(dict(id=i, method=method, params=params)) + "\n")
@@ -34,6 +53,8 @@ def inspect(proc):
                     sys.exit("Unexpected approval request. Check /mcp.")
                 continue
             if msg.get("id") == i:
+                if "error" in msg and method in ("mcpServerStatus/list", "mcpServer/tool/call"):
+                    connection_error(msg["error"])
                 return msg["result"]
         raise EOFError()
 
@@ -49,8 +70,20 @@ def inspect(proc):
         sys.exit(4)
     data = call(4, "mcpServer/tool/call", threadId=thread, server="alligator-crm",
                 tool="get_current_account", arguments={})
-    account = data.get("structuredContent") or json.loads(data["content"][0]["text"])
-    if data.get("isError") or "crm:access" not in account["scopes"]:
+    account = data.get("structuredContent")
+    if not account:
+        raw = data["content"][0]["text"]
+        try:
+            account = json.loads(raw)
+        except ValueError:
+            if data.get("isError"):
+                connection_error(raw)
+            raise
+    if data.get("isError"):
+        connection_error(account)
+    if not isinstance(account, dict) or not isinstance(account.get("scopes"), list):
+        sys.exit("Invalid live account response. Verification incomplete.")
+    if "crm:access" not in account["scopes"]:
         sys.exit(4)
     version = account.get("productVersion")
     if version not in ("CRM", "LITE"):
@@ -67,12 +100,12 @@ def inspect(proc):
     account_id, company_id = account["accountId"], account["companyId"]
     if (type(account_id) is int and type(company_id) is int
             and account_id > 0 and company_id > 0):
-        print("Verified required tools. Legacy account and company IDs hidden.")
+        print(f"{len(server['tools'])} tools available\n{version} with crm:access. Legacy account and company IDs hidden.")
         return
     if not (re.fullmatch(r"ACC_[A-Z2-7]{16}", account_id)
             and re.fullmatch(r"ORG_[A-Z2-7]{16}", company_id)):
         sys.exit("Invalid CRM identity. Check the MCP connection.")
-    print(f"Verified required tools. Account {account_id}, company {company_id}.")
+    print(f"{len(server['tools'])} tools available\n{version} with crm:access. Account {account_id}, company {company_id}.")
 
 
 if __name__ == "__main__":
@@ -82,7 +115,7 @@ if __name__ == "__main__":
     try:
         signal.alarm(50)
         inspect(proc)
-    except (KeyError, ValueError, TypeError, EOFError, OSError):
+    except (KeyError, ValueError, TypeError, IndexError, EOFError, OSError):
         sys.exit("Live check incomplete. Check the Codex version, OAuth and /mcp.")
     finally:
         signal.alarm(0)
