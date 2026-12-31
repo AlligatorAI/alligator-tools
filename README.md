@@ -2,14 +2,18 @@
 
 ## Copy installation prompt
 
-Paste this once in **ChatGPT, Claude Cowork, Codex or Claude Code**. Use a workspace that allows Alligator CRM. Sign in and approve access when prompted. Your administrator may need to enable the connector and share the Skills first.
+Paste this once in **ChatGPT or Claude Cowork**. Use a workspace that allows Alligator CRM. Sign in and approve access when prompted. Your administrator may need to enable the connector and share the Skills first.
 
 ```text
 Set up Alligator AI Assistant in the app I’m using now.
 In ChatGPT or Claude Cowork, use the Alligator CRM connector (https://alligatorcrm.com/mcp). Never run a local installer in these chats. If needed, prompt me to connect or sign in. If the connector is unavailable, give me one next step for this app.
-In a local Codex or Claude Code project, install or update the user-level package for this client only.
-Follow https://github.com/AlligatorAI/alligator-tools#installation-instructions-for-ai-agents
 Check alligator-decorator, alligator-supplier-sku and alligator-project-pricing. Inspect the available tools and call only get_current_account. Verify crm:access, CRM or Lite, and the public ACC_ and ORG_ references. Do not change CRM data. Continue after approvals. Tell me briefly what works and what’s still pending. Never ask for tokens or passwords.
+```
+
+### Codex and Claude Code
+
+```text
+Please install or update the Alligator CRM AI Assistant (https://github.com/AlligatorAI/alligator-tools#local-codex-or-claude-code) to the latest released version at the user level for this local client only (Codex or Claude Code). Configure the MCP connection and guide me through OAuth authorization if needed. Verify all three Skills (alligator-decorator, alligator-supplier-sku, and alligator-project-pricing), the required MCP tools, and the crm:access permission. Call only get_current_account to verify the connected account and company. Report the public account and company references and any checks still pending. Do not change CRM data.
 ```
 
 ## ChatGPT and Claude Cowork setup
