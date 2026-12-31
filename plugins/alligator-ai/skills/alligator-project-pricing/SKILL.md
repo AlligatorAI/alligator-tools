@@ -5,6 +5,14 @@ description: Start or resume an Alligator Lite pricing project. Add, copy or ren
 
 # Project pricing
 
+## Live CRM connection
+
+Before any CRM task, discover the required Alligator MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.
+
+In local Codex or Claude Code, check the active client's MCP status and try discovery in a fresh session in this project once if needed. For a cloud session, check its own remote connector and enabled Skills. Only reconnect for an explicit sign-in or scope error through the active client. Never loop sign-ins. If a separate check passes but this session fails, report session verification pending. Do not claim success.
+
+Never switch to `alligator-pricing`, a local calculator, historical snapshots or another account to complete a blocked CRM task. Do not issue an offline quote. After recovery, recheck the account, company, permissions and remote state. Resume the original request at the first unfinished step only if the target and authorization still match. Never replay a write with an unknown outcome without checking it first.
+
 Start from what the user has already said. Read known values first. Ask one short question or one related group at a time. Offer meaningful choices in the selected communication language, using product names, locations and quantities. Keep record IDs, version numbers and tool arguments out of questions. Never ask users for a JSON form, credentials, supplier cost, a CODE or a calculated total.
 
 ## Follow the user's communication language
@@ -141,6 +149,7 @@ Call `preview_product_pricing` with **top-level** `projectId`, `productId`, prod
 - On a third-party order show `audit.spoilage` and `audit.allocation`. Reuse project spoilage unless explicitly overridden. A factory suggestion is only a preview until approved. Use `applyFactorySpoilage: true` or a confirmed `spoilagePercent`, never both. Collect `extraSizes` for extra blanks separately when required. Never change the customer quantity.
 - Offer relevant optional fees using `guidance.chargeMenu`. Send selected keys in `chargeKeys`. Ask only unresolved `guidance.questions` using the actual choices. Return `answers` as `{id, choice}`. For `guidance.actualUsage` ask for missing quantities in the indicated units. Use `actualUsage` entries `{key, value}`. Use zero only for explicitly confirmed zero usage. Repreview the complete selection after each change.
 - For supplier Run Charges offered by location in `guidance.questions`, use the exact source choice that the user confirmed as the actual rate for that location on this order. Send that question ID and choice in `answers`. A published starting rate without confirmation stays pending. Never send a freeform rate or reuse the answer for another location or quantity. Saving an approved draft retains those answers without changing the SKU.
+- For an optional supplier promotion question, show the terms, source and returned checkout code. Send the exact eligible choice in `answers` only after the user confirms those terms for the current order. Use `audit.promotions` to report an applied offer. Keep regular pricing if eligibility is unknown or the user declines. Recheck before using an offer on a changed order.
 - If `replacementRequired`, compare the saved draft and the proposed settings, charges, overrides, size split and freight. Preserve supported choices and disclose anything that would be cleared. Offer a separate copy if needed. For replacement, get explicit consent, set `selection.replaceDraft: true` and preview again **before** requesting a rate for saving. Leave the original untouched if approval is missing.
 
 ## Freight

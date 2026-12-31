@@ -85,9 +85,14 @@ def inspect(proc, timeout_seconds=50):
                   sandbox="read-only")["thread"]["id"]
     result = call(3, "mcpServerStatus/list", threadId=thread, serverName="alligator-crm",
                   detail="full")
-    server, = [x for x in result["data"] if x["name"] == "alligator-crm"]
+    matches = [x for x in result["data"] if x["name"] == "alligator-crm"]
+    if len(matches) != 1:
+        sys.exit("Alligator server discovery incomplete. Check the active client configuration. No login attempted.")
+    server = matches[0]
     if server.get("authStatus") == "notLoggedIn":
         sys.exit(4)
+    if "get_current_account" not in server.get("tools", {}):
+        sys.exit("get_current_account unavailable in this catalog. Check MCP startup. No login attempted.")
     data = call(4, "mcpServer/tool/call", threadId=thread, server="alligator-crm",
                 tool="get_current_account", arguments={})
     account = data.get("structuredContent")
@@ -145,11 +150,15 @@ def stop_process(proc):
     proc.stdout.close()
 
 
-def main():
+def main(command=None):
     proc = None
     try:
-        command = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))["client_command"]
-        proc = subprocess.Popen(command("codex", "app-server"), stdin=subprocess.PIPE,
+        if command is None:
+            helpers = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))
+            helpers["require_local_runtime"]()
+            command = helpers["resolve_client"]("codex")
+        print("Independent Codex check. Current conversation verification pending.", flush=True)
+        proc = subprocess.Popen(command("app-server"), stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
                                 encoding="utf-8", errors="replace")
         inspect(proc)

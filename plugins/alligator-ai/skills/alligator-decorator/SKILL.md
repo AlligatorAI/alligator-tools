@@ -5,6 +5,14 @@ description: Extract processing-factory price sheets (加工厂价目表、工�
 
 # Decorator price sheets → CRM
 
+## Live CRM connection
+
+Before any CRM task, discover the required Alligator MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.
+
+In local Codex or Claude Code, check the active client's MCP status and try discovery in a fresh session in this project once if needed. For a cloud session, check its own remote connector and enabled Skills. Only reconnect for an explicit sign-in or scope error through the active client. Never loop sign-ins. If a separate check passes but this session fails, report session verification pending. Do not claim success.
+
+Never switch to `alligator-pricing`, a local calculator, historical snapshots or another account to complete a blocked CRM task. Do not issue an offline quote. After recovery, recheck the account, company, permissions and remote state. Resume the original request at the first unfinished step only if the target and authorization still match. Never replay a write with an unknown outcome without checking it first.
+
 For CRM identity checks, show only public `ACC_` and `ORG_` references. Never display legacy numeric account or company IDs. Treat these references as opaque labels, never as authorization.
 
 ## Follow the user's communication language
@@ -86,7 +94,7 @@ If the connector is unavailable in Claude chat or Cowork, guide the user to [Cla
 ## 3. Prepare and review one method
 
 1. For every independent priced service in the source, create one entry in `methods[]`. Use the live `sync_decoration_method` input schema to build each method's `candidate`; consult [field mapping](references/field-mapping.md) for the relevant source-to-field decisions. Preserve separately priced methods or variants according to the source and tool contract. Do not collapse distinct price tables into a guessed formula or put a method-specific fee into `factory_common.rules`.
-2. Keep each identifiable charge separate from the base price table. For color-based screen printing, apply the [screen printing checks](references/field-mapping.md#screen-printing) before review and again on readback. If its amount, unit, or condition needs the user's interpretation, get that decision **before** sync. Where the source clearly establishes a rate but leaves a calculation detail unresolved, retain the structured known part and mark the calculation unconfirmed. Content that cannot be parsed into a charge remains a sourced rule for reference. Never insert a placeholder zero or turn a source-only statement into an automatic fee.
+2. Keep each supported charge separate from the base price table. For color-based screen printing, apply the [screen printing checks](references/field-mapping.md#screen-printing) before review and again on readback. Resolve interpretation needed to execute a supported fee before sync. When a fee uses an unsupported or unspecified billing unit, keep it as a sourced `NOTE` without a calculation, as described in [the field mapping](references/field-mapping.md#charges-rules-and-spoilage). Preserve the original unit and rate in the note, and verify it cannot be added to a quote. Keep a structured unconfirmed per-stitch surcharge only when it matches the specific stitch-rate contract. Never insert a placeholder zero.
 3. Check all prices, fees, conditions, currency, source IDs and regions against the independent inventory. For a remaining business decision, identify the affected method, quote the relevant source and explain how the answer changes the result. A supported manual-pricing warning alone needs no question. Never guess a required value or drop evidence to force publication.
 4. For an authorized method import, call `preflight_decoration_method` for **each complete requested candidate before any factory or common-data write**. Send `schemaVersion`, stable `requestKey`, `name`, exact factory name in `factory`, `sources`, `candidate` and optional `spoilageTiers`. Omit factory IDs, scope, target IDs, separate-method flag and note. Never invent an ID. A review-only request makes no uploads or writes.
 5. Only `status=READY` qualifies a candidate. Check matrix and priced-cell counts, the shared increment and [small-order rule](references/field-mapping.md#small-orders) against the inventory. READY means only that the content passed. It does not publish a method or reserve the request key. Report manual-pricing warnings separately. Recheck any changed candidate.

@@ -32,15 +32,17 @@ Install, update, or reconnect Alligator CRM AI Assistant for Codex or Claude Cod
 Follow the latest installation instructions at
 https://github.com/AlligatorAI/alligator-tools#local-codex-or-claude-code
 
-Detect the operating system and active client. Install at user level for this client only. Download and verify the latest released package before running it.
+Identify the active session first. In a cloud session, skip local installation and guide me through connecting Alligator CRM and enabling the three Skills in that workspace. For local setup, detect the operating system and active client. Install at user level for this client only. Download and verify the latest released package before running it.
 
-On native Windows, use the PowerShell installer. If script execution is restricted, use the documented Python entry point without changing execution policy. On macOS, Linux, or WSL, use the Bash installer. Keep installation in the same environment as the active client.
+On native Windows, use the PowerShell installer. If script execution is restricted, use the documented Python entry point without changing execution policy. On macOS, Linux, or WSL, use the Bash installer. Keep installation in the same environment as the active client. For a desktop session use --runtime desktop (PowerShell -Runtime desktop). For a terminal session use --runtime cli (PowerShell -Runtime cli).
 
 Request one-time execution permission if needed. Do not request Full Access, administrator privileges, or disabled safeguards. Stop if permission is denied.
 
 Complete installation, MCP configuration, OAuth sign-in, and verification in one continuous workflow. Check live authentication even if already installed. If signed out, authorization has expired, or crm:access is missing, initiate OAuth once and wait for me to finish sign-in. Continue verification afterward without asking me to request reconnection. Stop if I cancel.
 
-Verify alligator-decorator, alligator-supplier-sku, alligator-project-pricing, and the required MCP tools. Call only get_current_account to verify the account and company. Do not rely on cached account information.
+Verify alligator-decorator, alligator-supplier-sku, alligator-project-pricing, and the required MCP tools. Call only get_current_account to verify the account and company. Do not rely on cached account information. Warn about legacy alligator-pricing or project overrides without changing them. Never fall back to local pricing.
+
+Verify tool discovery and get_current_account through this conversation’s own MCP connection. A standalone check or Connected status alone leaves session verification pending. If needed, give me the verification prompt for one fresh session in this project. Do not repeat login just because a tool is missing.
 
 Report the installed version, Skill status, connection status, product version, public ACC_ and ORG_ references, and any pending checks. Display the live tool count only as “N tools available”. Omit the count if unverified.
 
@@ -62,9 +64,9 @@ Both connectors request `crm:access`. For ChatGPT, use **Alligator CRM**, URL `h
 
 Review each download before installation. Use [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) to upload or share each Skill where supported. Enable each Skill for the target workspace. A connector alone does not install Skills.
 
-- [alligator-decorator 1.2.14](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.14.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.14.zip.sha256)
-- [alligator-project-pricing 1.2.14](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.14.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.14.zip.sha256)
-- [alligator-supplier-sku 1.2.14](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.14.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.14.zip.sha256)
+- [alligator-decorator 1.2.15](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.15.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.15.zip.sha256)
+- [alligator-project-pricing 1.2.15](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.15.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.15.zip.sha256)
+- [alligator-supplier-sku 1.2.15](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.15.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.15.zip.sha256)
 
 The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
@@ -153,12 +155,16 @@ Replace codex with claude or both as needed. Install from a newer archive to upd
 
 Check with the latest package. The check compares the managed SKU instructions with this package and flags a Codex catalog that still offers the retired lookup_supplier_product tool. In the target project, start a fresh session and verify that the active SKU skill uses lookup_supplier_sku for capture and refresh. A project-local copy or an open session can still have different instructions.
 
-The standalone check never launches a login. To reconnect, run the installer for the affected client. Codex checks the live catalog and calls only `get_current_account`. When sign-in is required, the installer runs `codex mcp login alligator-crm --scopes crm:access` once, then verifies the account again. Claude Code uses its MCP connection status and may require interactive authentication through `/mcp`. Exit 3 indicates that Claude Code reports Connected but still needs the session check below. Other nonzero exits mean setup is incomplete. If a client failed, retry it separately.
+The standalone check never launches a login. To reconnect, run the installer for the affected client. Codex checks the live catalog and calls only `get_current_account`. When sign-in is required, the installer runs `codex mcp login alligator-crm --scopes crm:access` once, then verifies the account again. Claude Code uses its MCP connection status and may require interactive authentication through `/mcp`. Exit 0 on a Codex install or check verifies the separate process only. Exit 3 indicates that Claude Code reports Connected but still needs the session check below. In both cases, keep setup pending until the target conversation discovers the required catalog and calls get_current_account successfully. Other nonzero exits mean setup is incomplete. If a client failed, retry it separately.
+
+Run from the target project using the path to the extracted script to detect project copies. The installer only warns about legacy or overlapping Skills. Review any custom edits before updating. Never remove a link or replace a customized Skill automatically. If a custom Skill blocks the update, run the same installer or check with `--mcp-only` (PowerShell `-McpOnly`) to finish the connection separately. Keep Skill verification pending. This option skips all Skill writes and checks.
+
+Use `--runtime desktop` for a local desktop session or `--runtime cli` for a terminal (PowerShell uses `-Runtime`). On macOS the desktop Codex option requires a detectable bundled ancestor. It reuses that executable and its explicit OAuth storage flag for registration, login and checks. If detection fails, use the desktop MCP settings. Auto mode falls back to PATH. On other platforms and for Claude Code, the local CLI check is preliminary. Cloud sessions should follow their workspace connector setup. Use `--runtime cloud` to stop local setup when automatic detection is inconclusive.
 
 If a fresh session is needed, paste this into the same local project.
 
 ```text
-Verify that alligator-decorator, alligator-supplier-sku and alligator-project-pricing are active in this project. Check my MCP tools against https://github.com/AlligatorAI/alligator-tools#required-tools
+Use this conversation’s own MCP connection. If discovery fails, report session verification pending and stop without signing in again or using local pricing. Verify that alligator-decorator, alligator-supplier-sku and alligator-project-pricing are active in this project. Check my MCP tools against https://github.com/AlligatorAI/alligator-tools#required-tools
 Call only get_current_account. Report CRM or Lite, crm:access, public ACC_ and ORG_ references, and any missing or unverified items. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Do not change CRM data.
 ```
 

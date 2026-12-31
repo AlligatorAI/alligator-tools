@@ -17,7 +17,6 @@ PLUGIN = PACKAGE / "plugins/alligator-ai"
 SERVER = "alligator-crm"
 URL = "https://alligatorcrm.com/mcp"
 helpers = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))
-client_command = helpers["client_command"]
 installer_command = helpers["installer_command"]
 FILES = ("alligator-decorator/SKILL.md", "alligator-decorator/references/field-mapping.md",
          "alligator-supplier-sku/SKILL.md", "alligator-supplier-sku/pcna.py", "alligator-project-pricing/SKILL.md")
@@ -125,11 +124,14 @@ def prepare(client, action):
         if old["hashes"][sku] != manifest["files"]["plugins/alligator-ai/skills/" + sku]:
             sys.exit("SKU instructions differ from this package. Check the latest distribution "
                      "and reopen the session after updating.")
+        for key in FILES:
+            if old["hashes"][key] != manifest["files"]["plugins/alligator-ai/skills/" + key]:
+                sys.exit("Managed Skill differs from this package: " + key)
         print(client, "skills verified", old["version"])
 
 
-def status(client):
-    args = client_command(client, "mcp", "get", SERVER)
+def status(client, command):
+    args = command("mcp", "get", SERVER)
     if client == "codex":
         args.append("--json")
     result = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
@@ -158,7 +160,7 @@ def status(client):
     sys.exit("Conflicting or disabled alligator-crm configuration. No changes made.")
 
 
-def connect(client, current, install):
+def connect(client, current, install, command):
     if current == "absent":
         if not install:
             sys.exit("Missing MCP connection.")
@@ -169,20 +171,25 @@ def connect(client, current, install):
             if config["url"] != URL:
                 sys.exit("Unexpected MCP URL.")
             args = ["add-json", "--scope", "user", SERVER, json.dumps(config)]
-        registration = subprocess.run(client_command(client, "mcp", *args), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        registration = subprocess.run(command("mcp", *args), capture_output=True, text=True, encoding="utf-8", errors="replace")
         check_local_access(registration)
         if registration.returncode:
             sys.exit("MCP registration failed. Check the client configuration before signing in.")
-        current = status(client)
+        current = status(client, command)
         if current == "absent":
             sys.exit("MCP registration failed.")
     for attempt in range(2):
         if client == "codex":
-            code = subprocess.run([sys.executable, "-I", str(PACKAGE / "bin/check-alligator-ai.py")]).returncode
-            if code != 4:
-                return code
+            # Share the exact client and startup options across lookup, login and verification.
+            checker = runpy.run_path(str(PACKAGE / "bin/check-alligator-ai.py"))
+            try:
+                checker["main"](command)
+                return 0
+            except SystemExit as error:
+                if error.code != 4:
+                    raise
         elif current == "connected":
-            print("Claude connected. Open a new session and follow README.md to verify tools and identity.")
+            print("Claude Code reports Connected. Account and catalog pending.")
             return 3
         if not install:
             sys.exit(f"Sign-in required. Run {installer_command(client)} to reconnect.")
@@ -190,12 +197,12 @@ def connect(client, current, install):
             sys.exit("Sign-in incomplete. Check crm:access in /mcp. No further login will be attempted.")
         print(f"{client}: starting OAuth. Approve crm:access in your browser to continue.", flush=True)
         scopes = ["--scopes", "crm:access"] if client == "codex" else []
-        login = subprocess.run(client_command(client, "mcp", "login", SERVER, *scopes))
+        login = subprocess.run(command("mcp", "login", SERVER, *scopes))
         if login.returncode:
             if client == "claude":
                 sys.exit("Claude Code sign-in incomplete. If CLI login is unavailable, open /mcp and authenticate alligator-crm.")
             sys.exit("Codex sign-in incomplete. No further login will be attempted.")
-        current = status(client)
+        current = status(client, command)
 
 
 @contextmanager
@@ -210,25 +217,63 @@ def isolated_directory():
             os.chdir(previous)
 
 
+def warn_conflicts(client, project):
+    home = Path.home()
+    if client == "codex":
+        roots = [home / ".agents/skills", Path(os.getenv("CODEX_HOME") or home / ".codex") / "skills"]
+        names = (".agents", ".codex")
+    else:
+        roots = [Path(os.getenv("CLAUDE_CONFIG_DIR") or home / ".claude") / "skills"]
+        names = (".claude",)
+    for parent in (project, *project.parents):
+        if parent == home:
+            break
+        for name in names:
+            folder = parent / name / "skills"
+            roots.append(folder)
+            for skill in {Path(f).parts[0] for f in FILES}:
+                if (folder / skill / "SKILL.md").is_file():
+                    print(f"{client}: project copy of {skill} detected. Verify the active version.")
+        if (parent / ".git").exists():
+            break
+    if any((root / "alligator-pricing" / "SKILL.md").is_file() for root in roots):
+        print(f"{client}: legacy alligator-pricing detected. Use alligator-project-pricing. "
+              "Do not fall back to local pricing. Existing files unchanged.")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=["install", "check", "uninstall"])
     parser.add_argument("--client", choices=["codex", "claude", "both"], required=True)
+    parser.add_argument("--runtime", choices=["auto", "cli", "desktop", "cloud"], default="auto")
+    parser.add_argument("--mcp-only", action="store_true", help="Leave customized Skills untouched and unverified.")
     args = parser.parse_args()
+    if args.mcp_only and args.action == "uninstall":
+        parser.error("--mcp-only is for installation and checks only")
+    helpers["require_local_runtime"](args.runtime)
+    project = Path.cwd()
     code = 0
     with isolated_directory():
         for client in (["codex", "claude"] if args.client == "both" else [args.client]):
             try:
                 step = "MCP configuration lookup"
                 if args.action != "uninstall":
-                    current = status(client)
+                    warn_conflicts(client, project)
+                    command = helpers["resolve_client"](client, args.runtime)
+                    current = status(client, command)
                 step = "user-level Skill files"
-                prepare(client, args.action)
+                if args.mcp_only:
+                    print(f"{client}: MCP only. Skills unchanged and unverified.")
+                else:
+                    prepare(client, args.action)
                 if args.action != "uninstall":
                     step = "MCP registration" if current == "absent" else "MCP client access"
-                    result = connect(client, current, args.action == "install")
+                    result = connect(client, current, args.action == "install", command)
                     if result not in (0, 3):
                         return 1
+                    print(f"{client}: session verification pending. In the target project, discover "
+                          "alligator-crm and call only get_current_account using the conversation's own MCP. "
+                          "If unavailable, open a fresh session once. Missing MCP access alone does not prove expired OAuth.")
                     code = max(code, result)
             except OSError as exc:
                 if args.action != "install" or not (isinstance(exc, PermissionError) or exc.errno == errno.EROFS):

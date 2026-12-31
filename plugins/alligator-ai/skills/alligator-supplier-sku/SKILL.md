@@ -5,6 +5,14 @@ description: Capture supplier-wide data and product SKUs in Alligator CRM for CR
 
 # Supplier and SKU capture
 
+## Live CRM connection
+
+Before any CRM task, discover the required Alligator MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.
+
+In local Codex or Claude Code, check the active client's MCP status and try discovery in a fresh session in this project once if needed. For a cloud session, check its own remote connector and enabled Skills. Only reconnect for an explicit sign-in or scope error through the active client. Never loop sign-ins. If a separate check passes but this session fails, report session verification pending. Do not claim success.
+
+Never switch to `alligator-pricing`, a local calculator, historical snapshots or another account to complete a blocked CRM task. Do not issue an offline quote. After recovery, recheck the account, company, permissions and remote state. Resume the original request at the first unfinished step only if the target and authorization still match. Never replay a write with an unknown outcome without checking it first.
+
 For CRM identity checks, show only public `ACC_` and `ORG_` references. Never display legacy numeric account or company IDs. Treat these references as opaque labels, never as authorization.
 
 ## Follow the user's communication language
