@@ -28,7 +28,7 @@ If Alligator CRM is missing, see [first-time workspace setup](#chatgpt-and-claud
 
 ```text
 Install, update or reconnect Alligator CRM in this local client only (Codex or Claude Code). Follow https://github.com/AlligatorAI/alligator-tools#local-codex-or-claude-code
-Run the verified user-level installer even if already installed. Request one-time approval if needed. Do not ask for Full Access. Stop if denied.
+Detect the operating system. On Windows use the PowerShell installer or direct Python entry point. On macOS or Linux use the Bash installer. Run the verified user-level installer even if already installed. Request one-time approval if needed. Do not ask for Full Access. Stop if denied.
 Check the live connection now. If signed out or missing crm:access, start OAuth once, wait for my approval and verify again without asking me to request reconnection. Do not rely on cached results or retry a cancelled sign-in.
 Verify alligator-decorator, alligator-supplier-sku, alligator-project-pricing and the required tools. Call only get_current_account. Report the current product, public ACC_ and ORG_ references and any pending checks. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change CRM data.
 ```
@@ -48,9 +48,9 @@ Both connectors request `crm:access`. For ChatGPT, use **Alligator CRM**, URL `h
 
 Review each download before installation. Use [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) to upload or share each Skill where supported. Enable each Skill for the target workspace. A connector alone does not install Skills.
 
-- [alligator-decorator 1.2.13](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.13.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.13.zip.sha256)
-- [alligator-project-pricing 1.2.13](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.13.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.13.zip.sha256)
-- [alligator-supplier-sku 1.2.13](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.13.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.13.zip.sha256)
+- [alligator-decorator 1.2.14](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.14.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.14.zip.sha256)
+- [alligator-project-pricing 1.2.14](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.14.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.14.zip.sha256)
+- [alligator-supplier-sku 1.2.14](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.14.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.14.zip.sha256)
 
 The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
@@ -81,14 +81,14 @@ Use the app named in the copied message. Never switch clients based on terminal 
 
 ### Local Codex or Claude Code
 
-Use macOS or Linux with Python 3.9+ and the selected CLI installed.
+Use Windows, macOS or Linux with Python 3.9+ and the selected CLI installed. On Windows, install Python for the current Windows user and make the selected CLI available on PATH. WSL uses the Linux workflow and Linux home directory; it does not install Skills for a Windows-native client.
 
 1. **Check where you are running.** Use the specified local client. If you cannot run it here, direct the user to that client. The presence of both CLIs does not identify the active client. Ask which one only if the session is ambiguous. Use `--client both` only on explicit request.
 2. **Check the local environment.** Check the terminal, target home, OS, Python and selected CLI. A local project with restricted writes can still run an approved installation. Do not stop based on a workspace boundary or a write probe. Only if the session truly cannot reach the target machine, ask the user to open a local project there in the selected client. For a missing prerequisite, give one next step.
 3. **Verify the package.** Read `manifest.json` on [main](https://github.com/AlligatorAI/alligator-tools/tree/main) for the latest version. From the same commit, download `releases/alligator-ai-<version>.zip` and its `.zip.sha256` file to a temporary directory. Check SHA-256 before extracting. Verify the extracted version and each file against the repository manifest. Stop on any mismatch. The same-repository checksum checks integrity only.
 4. **Request only the access needed for setup.** Run the matching command from the verified package directory. When the sandbox restricts user-level writes, use the host’s native approval flow for that exact command. Explain that it installs three user-level Skills, configures Alligator CRM MCP and starts browser sign-in if needed.
    - **Codex** — Request one-time command approval when available. Do not request a permanent command rule.
-   - **Claude Code** — Submit the installer through the Bash tool and use its normal permission prompt. If sandbox approval is offered, request it for this command only.
+   - **Claude Code** — Submit the installer through PowerShell on Windows or the Bash tool on macOS/Linux and use its normal permission prompt. If sandbox approval is offered, request it for this command only.
    - **After approval** — Let the approved command finish. If it already stopped with exit 77, retry the same verified command once with the approved access. Continue to OAuth and verification without asking the user to repeat the request. Never retry a cancelled sign-in automatically.
    - **If blocked** — Respect denial or managed policy. Never ask for Full Access, sudo, disabled safeguards or a different installation location. If the host lacks an approval action or the approved retry still fails, report the blocked step and offer the verified client-specific command for the user’s local terminal only if policy permits. Preserve links, unmanaged files and local edits.
 5. **Connect in the same run.** Always use the installer, even for a current installation. It reuses unchanged files. Wait for the live check and any browser sign-in to finish. If the installer already started OAuth, do not start another login. On a network error, cancellation or policy denial, report the problem and stop. Never use an earlier account or tool count as evidence of a live connection.
@@ -105,11 +105,29 @@ bash bin/install-alligator-ai.sh --client claude
 bash bin/install-alligator-ai.sh --client both
 ```
 
+On **Windows PowerShell**, run one command from the verified package directory.
+
+```powershell
+.\bin\install-alligator-ai.ps1 -Client codex
+.\bin\install-alligator-ai.ps1 -Client claude
+.\bin\install-alligator-ai.ps1 -Client both
+```
+
+If PowerShell blocks script execution, use Python directly from the same directory. Keep the execution policy unchanged.
+
+```powershell
+py -3 -I .\bin\alligator-ai.py install --client codex
+```
+
+Replace `codex` with `claude` for Claude Code. If the Python launcher is unavailable, use `python` for Python 3.9 or newer. Windows installation does not require Git Bash. The installer supports native CLI executables and standard npm installations. It preserves JSON arguments, spaces and Unicode in paths.
+
+On Windows the default Skill directories are `%USERPROFILE%\.agents\skills` for Codex and `%USERPROFILE%\.claude\skills` for Claude Code. A configured `CLAUDE_CONFIG_DIR` is respected. Run the installer in the same Windows or WSL environment as the client.
+
 Codex uses `~/.agents/skills/`. Claude Code uses `~/.claude/skills/` or its configured Skills directory. The installer configures `alligator-crm`. Sign in through the browser and approve `crm:access` for CRM or Lite. If Claude Code needs interactive sign-in, open `/mcp`, select `alligator-crm` and authenticate. If authorization was interrupted, retry for that client.
 
 ## Verify, update or uninstall
 
-Run the check for your client.
+Run the check for your client. On Windows use `.\bin\check-alligator-ai.ps1 -Client codex`. For an explicit uninstall request use `.\bin\uninstall-alligator-ai.ps1 -Client codex`. The equivalent Python commands are `py -3 -I .\bin\alligator-ai.py check --client codex` and `py -3 -I .\bin\alligator-ai.py uninstall --client codex`. Use `claude` for Claude Code. Both platforms leave shared MCP configuration and OAuth grants intact when uninstalling Skills.
 
 ```bash
 bash bin/check-alligator-ai.sh --client codex

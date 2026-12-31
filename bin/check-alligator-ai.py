@@ -1,7 +1,11 @@
 """Read the current Codex inventory without starting a model turn."""
 import json
 import re
-import signal
+from pathlib import Path
+import queue
+import runpy
+import threading
+import time
 import subprocess
 import sys
 
@@ -17,10 +21,6 @@ create_pricing_project update_pricing_project add_project_product update_project
 duplicate_project_product delete_project_product set_project_product_inclusion save_project_shipping
 save_project_pricing_defaults preview_product_pricing estimate_project_shipping save_product_pricing
 confirm_project_quote""".split())
-
-
-def timeout(*args):
-    raise TimeoutError()
 
 
 def connection_error(error):
@@ -42,11 +42,31 @@ def connection_error(error):
     sys.exit("Live account check failed. Check connectivity and server availability. No login attempted.")
 
 
-def inspect(proc):
+def inspect(proc, timeout_seconds=50):
+    messages = queue.Queue()
+    deadline = time.monotonic() + timeout_seconds
+
+    def read_messages():
+        try:
+            for line in proc.stdout:
+                messages.put(line)
+        finally:
+            messages.put(None)
+
+    threading.Thread(target=read_messages, daemon=True).start()
     def call(i, method, **params):
         proc.stdin.write(json.dumps(dict(id=i, method=method, params=params)) + "\n")
         proc.stdin.flush()
-        for line in proc.stdout:
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError()
+            try:
+                line = messages.get(timeout=remaining)
+            except queue.Empty:
+                raise TimeoutError() from None
+            if line is None:
+                raise EOFError()
             msg = json.loads(line)
             if "method" in msg:
                 if "id" in msg:
@@ -108,16 +128,37 @@ def inspect(proc):
     print(f"{len(server['tools'])} tools available\n{version} with crm:access. Account {account_id}, company {company_id}.")
 
 
-if __name__ == "__main__":
-    signal.signal(signal.SIGALRM, timeout)
-    proc = subprocess.Popen(["codex", "app-server"], stdin=subprocess.PIPE,
-                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+def stop_process(proc):
+    # npm clients may launch a native child which inherits the JSON-RPC pipe.
+    # End that tree on Windows before closing pipes, or cleanup can remain blocked.
+    if proc.poll() is None:
+        if sys.platform == "win32":
+            try:
+                subprocess.run(["taskkill.exe", "/PID", str(proc.pid), "/T", "/F"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        if proc.poll() is None:
+            proc.kill()
+    proc.wait()
+    proc.stdin.close()
+    proc.stdout.close()
+
+
+def main():
+    proc = None
     try:
-        signal.alarm(50)
+        command = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))["client_command"]
+        proc = subprocess.Popen(command("codex", "app-server"), stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                                encoding="utf-8", errors="replace")
         inspect(proc)
     except (KeyError, ValueError, TypeError, IndexError, EOFError, OSError):
         sys.exit("Live check incomplete. Check the Codex version, OAuth and /mcp.")
     finally:
-        signal.alarm(0)
-        proc.kill()
-        proc.wait()
+        if proc is not None:
+            stop_process(proc)
+
+
+if __name__ == "__main__":
+    main()

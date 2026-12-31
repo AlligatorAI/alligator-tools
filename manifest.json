@@ -1,6 +1,6 @@
 {
   "name": "alligator-ai",
-  "version": "1.2.13",
+  "version": "1.2.14",
   "files": {
     "plugins/alligator-ai/skills/alligator-decorator/SKILL.md": "3840ef7bfc7a5623584bebe30dc9155bb4d8e8806496922e67da83232b7ca72c",
     "plugins/alligator-ai/skills/alligator-decorator/references/field-mapping.md": "3f8e9677a7151eae0873aa9aa2e5dcaefae31b119c1027819edbb03c78a62cf1",
@@ -10,11 +10,15 @@
     "bin/install-alligator-ai.sh": "c34a73048c695c4f8d3e894b107625ab60e0f83bbb4d6f6acf782c465357e5aa",
     "bin/check-alligator-ai.sh": "c4383771c2b376d6879145cd779f3c69acdc48be7d4bfa0b0ffc9c766466a8a1",
     "bin/uninstall-alligator-ai.sh": "6dd47430d5a0f8d6993f14e9496ed016bef0971ac3f67cd400348b6cc5dedeea",
-    "bin/check-alligator-ai.py": "57bcc1db057dceb19651e4dc52d0928a5c3be87ca982cf6c51a9d788701eff27",
-    "bin/alligator-ai.py": "573c865061d3622735dc53cb8a0c2477ab364747e3a9cc8d27da111031060afc",
-    "README.md": "6fdb25de41332e74dfa947cd3d958511860724b50e0db373e9e2205977edef4d",
+    "bin/check-alligator-ai.py": "3f9e216d15edf13c209997b6a3579385a9bb2dc3831970eb9bab31283a3fc0fd",
+    "bin/alligator-ai.py": "b0ed25cc15fde958c30aa0bff215fe671df252c9c5c0b6a5c90c7e344e80c839",
+    "bin/alligator-client.py": "72c43b5cc49551ede46ede0971e38ea66145dc94226bd6c2586176c8a0f06dc3",
+    "bin/install-alligator-ai.ps1": "13f29b8c7bfeeec2a1bf4bbc47fa80dea180bad88eb25736cedb41ff31cc2327",
+    "bin/check-alligator-ai.ps1": "deb8798bccddcb0514fa3ff5a0d7f9b0554c2e391bd583398395a6acbe92f7b6",
+    "bin/uninstall-alligator-ai.ps1": "bb428afe9ca79101f69110f9f2c6e6bd280ed8b5b742fda846483f2cd3c2af7c",
+    "README.md": "011174af7add7be5fb0b71f8dc4bb74d3042b88c6f1687bba1fea2ca643cccd8",
     "plugins/alligator-ai/.mcp.json": "18308589d42870614c3f02f0ee9207365cb3fcd7ac7a5b090525385652fc201e",
-    "plugins/alligator-ai/.claude-plugin/plugin.json": "37f655d2ab217b5fe39c0ec0a2be1bd666a02a0d616b0c65ab40a66d0873e096",
+    "plugins/alligator-ai/.claude-plugin/plugin.json": "d4def4686066fbd2c8e1e1a7b41bae425f9e37242e372df3c9af1e8c617cc24e",
     ".claude-plugin/marketplace.json": "753d0058331a1c1b367daacbfda84ac1fad0e11298e8b97ffa2dad844f23457c"
   }
 }

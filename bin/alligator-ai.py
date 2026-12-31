@@ -1,4 +1,5 @@
 """User-level installation. Only manage explicitly owned files."""
+from contextlib import contextmanager
 import argparse
 import errno
 import hashlib
@@ -6,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -14,6 +16,9 @@ PACKAGE = Path(__file__).resolve().parents[1]
 PLUGIN = PACKAGE / "plugins/alligator-ai"
 SERVER = "alligator-crm"
 URL = "https://alligatorcrm.com/mcp"
+helpers = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))
+client_command = helpers["client_command"]
+installer_command = helpers["installer_command"]
 FILES = ("alligator-decorator/SKILL.md", "alligator-decorator/references/field-mapping.md",
          "alligator-supplier-sku/SKILL.md", "alligator-supplier-sku/pcna.py", "alligator-project-pricing/SKILL.md")
 
@@ -60,7 +65,7 @@ def check_local_access(result):
     # Never echo CLI diagnostics, which may include private configuration.
     if result.returncode and re.search(
             r"\b(?:EACCES|EPERM|EROFS)\b|operation not permitted|read-only file system|"
-            r"permission denied(?:\s*$|: /| /| \(os error 13\))",
+            r"access is denied|\[WinError 5\]|permission denied(?:\s*$|: /| /| \(os error 13\))",
             result.stderr + result.stdout, re.I):
         raise PermissionError()
 
@@ -124,10 +129,10 @@ def prepare(client, action):
 
 
 def status(client):
-    args = [client, "mcp", "get", SERVER]
+    args = client_command(client, "mcp", "get", SERVER)
     if client == "codex":
         args.append("--json")
-    result = subprocess.run(args, capture_output=True, text=True, timeout=45)
+    result = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
     check_local_access(result)
     if result.returncode:
         if re.search(r"no .*server .*found|no server named|not found|does not exist",
@@ -164,7 +169,7 @@ def connect(client, current, install):
             if config["url"] != URL:
                 sys.exit("Unexpected MCP URL.")
             args = ["add-json", "--scope", "user", SERVER, json.dumps(config)]
-        registration = subprocess.run([client, "mcp", *args], capture_output=True, text=True)
+        registration = subprocess.run(client_command(client, "mcp", *args), capture_output=True, text=True, encoding="utf-8", errors="replace")
         check_local_access(registration)
         if registration.returncode:
             sys.exit("MCP registration failed. Check the client configuration before signing in.")
@@ -180,17 +185,29 @@ def connect(client, current, install):
             print("Claude connected. Open a new session and follow README.md to verify tools and identity.")
             return 3
         if not install:
-            sys.exit(f"Sign-in required. Run bash bin/install-alligator-ai.sh --client {client} to reconnect.")
+            sys.exit(f"Sign-in required. Run {installer_command(client)} to reconnect.")
         if attempt:
             sys.exit("Sign-in incomplete. Check crm:access in /mcp. No further login will be attempted.")
         print(f"{client}: starting OAuth. Approve crm:access in your browser to continue.", flush=True)
         scopes = ["--scopes", "crm:access"] if client == "codex" else []
-        login = subprocess.run([client, "mcp", "login", SERVER, *scopes])
+        login = subprocess.run(client_command(client, "mcp", "login", SERVER, *scopes))
         if login.returncode:
             if client == "claude":
                 sys.exit("Claude Code sign-in incomplete. If CLI login is unavailable, open /mcp and authenticate alligator-crm.")
             sys.exit("Codex sign-in incomplete. No further login will be attempted.")
         current = status(client)
+
+
+@contextmanager
+def isolated_directory():
+    # Windows cannot remove a temporary directory while it is the current directory.
+    previous = Path.cwd()
+    with tempfile.TemporaryDirectory() as clean:
+        try:
+            os.chdir(clean)
+            yield
+        finally:
+            os.chdir(previous)
 
 
 def main():
@@ -199,8 +216,7 @@ def main():
     parser.add_argument("--client", choices=["codex", "claude", "both"], required=True)
     args = parser.parse_args()
     code = 0
-    with tempfile.TemporaryDirectory() as clean:
-        os.chdir(clean)
+    with isolated_directory():
         for client in (["codex", "claude"] if args.client == "both" else [args.client]):
             try:
                 step = "MCP configuration lookup"
@@ -219,7 +235,7 @@ def main():
                     raise
                 print(f"{client}: local permission required for {step}. "
                       f"If allowed, request one-time approval in the host for "
-                      f"bash bin/install-alligator-ai.sh --client {client}. "
+                      f"{installer_command(client)}. "
                       "Continue only after approval. Stop if denied.", file=sys.stderr)
                 return 77
     return code
