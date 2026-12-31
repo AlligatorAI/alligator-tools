@@ -27,10 +27,24 @@ If Alligator CRM is missing, see [first-time workspace setup](#chatgpt-and-claud
 ### Codex and Claude Code
 
 ```text
-Install, update or reconnect Alligator CRM in this local client only (Codex or Claude Code). Follow https://github.com/AlligatorAI/alligator-tools#local-codex-or-claude-code
-Detect the operating system. On Windows use the PowerShell installer or direct Python entry point. On macOS or Linux use the Bash installer. Run the verified user-level installer even if already installed. Request one-time approval if needed. Do not ask for Full Access. Stop if denied.
-Check the live connection now. If signed out or missing crm:access, start OAuth once, wait for my approval and verify again without asking me to request reconnection. Do not rely on cached results or retry a cancelled sign-in.
-Verify alligator-decorator, alligator-supplier-sku, alligator-project-pricing and the required tools. Call only get_current_account. Report the current product, public ACC_ and ORG_ references and any pending checks. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change CRM data.
+Install, update, or reconnect Alligator CRM AI Assistant for Codex or Claude Code, whichever local client I’m using now.
+
+Follow the latest installation instructions at
+https://github.com/AlligatorAI/alligator-tools#local-codex-or-claude-code
+
+Detect the operating system and active client. Install at user level for this client only. Download and verify the latest released package before running it.
+
+On native Windows, use the PowerShell installer. If script execution is restricted, use the documented Python entry point without changing execution policy. On macOS, Linux, or WSL, use the Bash installer. Keep installation in the same environment as the active client.
+
+Request one-time execution permission if needed. Do not request Full Access, administrator privileges, or disabled safeguards. Stop if permission is denied.
+
+Complete installation, MCP configuration, OAuth sign-in, and verification in one continuous workflow. Check live authentication even if already installed. If signed out, authorization has expired, or crm:access is missing, initiate OAuth once and wait for me to finish sign-in. Continue verification afterward without asking me to request reconnection. Stop if I cancel.
+
+Verify alligator-decorator, alligator-supplier-sku, alligator-project-pricing, and the required MCP tools. Call only get_current_account to verify the account and company. Do not rely on cached account information.
+
+Report the installed version, Skill status, connection status, product version, public ACC_ and ORG_ references, and any pending checks. Display the live tool count only as “N tools available”. Omit the count if unverified.
+
+Never request passwords or tokens, and do not change CRM business data.
 ```
 
 ## ChatGPT and Claude Cowork setup
