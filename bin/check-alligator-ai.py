@@ -33,7 +33,7 @@ def connection_error(error):
         codes.extend([nested.get("code"), nested.get("error")])
     message = str(details.get("message", error if isinstance(error, str) else ""))
     if "MCP_BILLING_ACCESS_REQUIRED" in codes or "MCP_BILLING_ACCESS_REQUIRED" in message:
-        sys.exit("CRM access requires a billing review. Sign-in was not retried.")
+        sys.exit("Account access requires a billing review. Sign-in was not retried.")
     if any(code in ("MCP_TOKEN_REQUIRED", "MCP_SCOPE_REQUIRED", "invalid_token", "invalid_grant",
                     "notLoggedIn") for code in codes) or re.search(
             r"\b(?:not logged in|authentication required|invalid_token|MCP_TOKEN_REQUIRED|"
@@ -110,12 +110,15 @@ def inspect(proc, timeout_seconds=50):
         sys.exit("Invalid live account response. Verification incomplete.")
     if "crm:access" not in account["scopes"]:
         sys.exit(4)
-    version = account.get("productVersion")
-    if version not in ("CRM", "LITE"):
+    product = account.get("productCode")
+    if product is None:
+        product = {"LITE": "PRICING", "CRM": "WORKSPACE"}.get(account.get("productVersion"))
+    if product not in ("PRICING", "WORKSPACE"):
         sys.exit("Product version unavailable. Reconnect in /mcp.")
-    if version == "CRM" and LITE_REQUIRED.intersection(server["tools"]):
-        sys.exit("Unexpected Lite pricing tools for this CRM account. Reconnect in /mcp.")
-    required = COMMON_REQUIRED | (LITE_REQUIRED if version == "LITE" else set())
+    product_name = "Alligator Pricing" if product == "PRICING" else "Alligator workspace"
+    if product == "WORKSPACE" and LITE_REQUIRED.intersection(server["tools"]):
+        sys.exit("Unexpected automatic pricing tools for this account. Reconnect in /mcp.")
+    required = COMMON_REQUIRED | (LITE_REQUIRED if product == "PRICING" else set())
     missing = required.difference(server["tools"])
     if missing:
         sys.exit("Missing tools: " + ", ".join(sorted(missing)) + ". Reconnect in /mcp.")
@@ -125,12 +128,12 @@ def inspect(proc, timeout_seconds=50):
     account_id, company_id = account["accountId"], account["companyId"]
     if (type(account_id) is int and type(company_id) is int
             and account_id > 0 and company_id > 0):
-        print(f"{len(server['tools'])} tools available\n{version} with crm:access. Legacy account and company IDs hidden.")
+        print(f"{len(server['tools'])} tools available\n{product_name}. Access granted. Legacy account and company IDs hidden.")
         return
     if not (re.fullmatch(r"ACC_[A-Z2-7]{16}", account_id)
             and re.fullmatch(r"ORG_[A-Z2-7]{16}", company_id)):
-        sys.exit("Invalid CRM identity. Check the MCP connection.")
-    print(f"{len(server['tools'])} tools available\n{version} with crm:access. Account {account_id}, company {company_id}.")
+        sys.exit("Invalid account identity. Check the MCP connection.")
+    print(f"{len(server['tools'])} tools available\n{product_name}. Access granted. Account {account_id}, company {company_id}.")
 
 
 def stop_process(proc):

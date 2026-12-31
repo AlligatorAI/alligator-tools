@@ -1,13 +1,13 @@
 {
   "name": "alligator-ai-marketplace",
   "owner": {
-    "name": "Alligator"
+    "name": "Alligator AI"
   },
   "plugins": [
     {
       "name": "alligator-ai",
       "source": "./plugins/alligator-ai",
-      "description": "Alligator workflows for CRM and Lite accounts"
+      "description": "Alligator Pricing workflows for decorators, suppliers and quotes"
     }
   ]
 }

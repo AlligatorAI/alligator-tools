@@ -157,7 +157,7 @@ def status(client, command):
             if re.search(r"needs authentication|not logged in|authentication required|token expired", state, re.I):
                 return "login-required"
             sys.exit("Claude Code could not verify MCP connectivity. Check /mcp and the network.")
-    sys.exit("Conflicting or disabled alligator-crm configuration. No changes made.")
+    sys.exit("Conflicting or disabled Alligator Pricing connection. No changes made.")
 
 
 def connect(client, current, install, command):
@@ -194,13 +194,13 @@ def connect(client, current, install, command):
         if not install:
             sys.exit(f"Sign-in required. Run {installer_command(client)} to reconnect.")
         if attempt:
-            sys.exit("Sign-in incomplete. Check crm:access in /mcp. No further login will be attempted.")
+            sys.exit("Sign-in incomplete. Check the access grant in /mcp. No further login will be attempted.")
         print(f"{client}: starting OAuth. Approve crm:access in your browser to continue.", flush=True)
         scopes = ["--scopes", "crm:access"] if client == "codex" else []
         login = subprocess.run(command("mcp", "login", SERVER, *scopes))
         if login.returncode:
             if client == "claude":
-                sys.exit("Claude Code sign-in incomplete. If CLI login is unavailable, open /mcp and authenticate alligator-crm.")
+                sys.exit("Claude Code sign-in incomplete. If CLI login is unavailable, open /mcp and authenticate the Alligator Pricing connection.")
             sys.exit("Codex sign-in incomplete. No further login will be attempted.")
         current = status(client, command)
 
