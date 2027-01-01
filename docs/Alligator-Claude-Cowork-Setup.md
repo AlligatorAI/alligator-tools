@@ -4,7 +4,7 @@
 
 The connector gives Cowork access to approved account tools. The Skills guide Cowork through decorator pricing, supplier products and project quotes. Set up the connection first so you can verify which account Cowork will use.
 
-**Updating an existing connection?** Check that its server URL is `https://heyalligaror.ai/mcp`. If it uses the former address, update the connection or ask your workspace administrator to replace it, then sign in again.
+**Updating an existing connection?** Check that its server URL is `https://heyalligator.ai/mcp`. If it uses the former address, update the connection or ask your workspace administrator to replace it, then sign in again.
 
 ## Before you start
 
@@ -26,11 +26,11 @@ Choose the path that matches your Claude account.
 
 You can send this request to your organization owner.
 
-> Please add `https://heyalligaror.ai/mcp` as a custom web connector in our Claude organization. Keep Claude’s detected OAuth settings. Please allow me to connect my own account and either enable Skill uploads or share the three Skills in Step 4.
+> Please add `https://heyalligator.ai/mcp` as a custom web connector in our Claude organization. Keep Claude’s detected OAuth settings. Please allow me to connect my own account and either enable Skill uploads or share the three Skills in Step 4.
 
 ## Step 2. Configure Alligator Pricing MCP
 
-1. Paste `https://heyalligaror.ai/mcp` and select **Continue** if shown.
+1. Paste `https://heyalligator.ai/mcp` and select **Continue** if shown.
 2. Use **Alligator Pricing MCP** if Claude offers a name field. Keep the detected **OAuth** and **Claude’s OAuth client (CIMD)** settings. Some versions label the client option **Use Claude’s published identity**. The URL is the only connection value you need to enter.
 3. Select **Add**, then sign in and review access in Step 3.
 
@@ -60,19 +60,19 @@ If your organization already shared the Skills, open [Your Skills](https://claud
 
 ### Download the individual ZIP files
 
-These links point to the [AlligatorAI v1.2.18 release files](https://github.com/AlligatorAI/alligator-tools/tree/main/releases). Keep each ZIP intact. Review the source and contents before approving installation.
+These links point to the [AlligatorAI v1.2.19 release files](https://github.com/AlligatorAI/alligator-tools/tree/main/releases). Keep each ZIP intact. Review the source and contents before approving installation.
 
 | Download | What it helps you do |
 | --- | --- |
-| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.18.zip) | Read decorator price sheets and identify charges and factory rules. |
-| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.18.zip) | Identify suppliers and capture product details, prices and SKU information. |
-| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.18.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
+| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.19.zip) | Read decorator price sheets and identify charges and factory rules. |
+| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.19.zip) | Identify suppliers and capture product details, prices and SKU information. |
+| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.19.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
 
 ### Upload one ZIP at a time
 
 1. Open [Plugins](https://claude.ai/plugins) in Claude’s sidebar. Select **Add → Upload plugin**. This option accepts a ZIP containing a Skill folder.
-2. Choose `alligator-decorator-1.2.18.zip` and follow the review prompts.
-3. Repeat for `alligator-supplier-sku-1.2.18.zip` and `alligator-project-pricing-1.2.18.zip`.
+2. Choose `alligator-decorator-1.2.19.zip` and follow the review prompts.
+3. Repeat for `alligator-supplier-sku-1.2.19.zip` and `alligator-project-pricing-1.2.19.zip`.
 4. Check **Your plugins** or [Your Skills](https://claude.ai/customize/skills/yours). Confirm that all three names match the table and each Skill is enabled.
 
 **If your sidebar shows Customize**, use **Customize → Skills → + → Create skill → Upload a skill** for each ZIP instead. Use only one upload method. Attaching a ZIP to a Cowork conversation or saving a file card does not enable the Skill.

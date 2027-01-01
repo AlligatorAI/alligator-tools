@@ -54,7 +54,7 @@ Report the verified result. If blocked, name the exact step and distinguish a re
 
 ## 1. Establish the account context
 
-If the connector is unavailable in Claude chat or Cowork, guide the user to [Claude Connectors](https://claude.ai/customize/connectors). Reuse an existing connection or add `https://heyalligaror.ai/mcp` with the detected Claude OAuth client (CIMD). Have the user sign in and approve access in the browser, then call `get_current_account` before proceeding.
+If the connector is unavailable in Claude chat or Cowork, guide the user to [Claude Connectors](https://claude.ai/customize/connectors). Reuse an existing connection or add `https://heyalligator.ai/mcp` with the detected Claude OAuth client (CIMD). Have the user sign in and approve access in the browser, then call `get_current_account` before proceeding.
 
 1. Discover the connected `alligator-pricing` MCP tools and call `get_current_account`. For a method import require both `preflight_decoration_method` and `sync_decoration_method` before uploading or creating anything. If either is missing, report which MCP capability needs updating. Do not use a write to probe readiness. For the complete flow require the unified `crm:access` grant, or the legacy combination `crm:read`, `crm:decoration:import`, and `crm:decoration:publish`. Factory-wide writes remain company-scoped. If a required grant is missing, ask the user to authorize it through the client; never request a password or token in chat.
 2. Identify the **processing factory** and the method being captured. A global factory identity may be selected, but the decoration method belongs to the current company. Do not treat an integrated-product supplier or its SKU as a decorator.

@@ -15,7 +15,7 @@ import tempfile
 PACKAGE = Path(__file__).resolve().parents[1]
 PLUGIN = PACKAGE / "plugins/alligator-ai"
 SERVER = "alligator-pricing"
-URL = "https://heyalligaror.ai/mcp"
+URL = "https://heyalligator.ai/mcp"
 helpers = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))
 installer_command = helpers["installer_command"]
 FILES = ("alligator-decorator/SKILL.md", "alligator-decorator/references/field-mapping.md",

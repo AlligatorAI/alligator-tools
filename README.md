@@ -10,7 +10,7 @@ Choose the app where you want to use Alligator. Copy only its message into a con
 
 ```text
 Set up Alligator Pricing MCP in ChatGPT only. Stay in this chat. Do not inspect local files, run commands or request computer permissions.
-First, check for the Alligator Pricing MCP connector. Verify its server URL is https://heyalligaror.ai/mcp. If it uses the former address, ask the workspace owner to update it before reconnecting. If sign-in is needed, show the native Connect action if available. Otherwise give me one clickable next step at https://chatgpt.com/plugins to find Alligator Pricing MCP. If my workspace blocks it, tell me who can enable it. Pause until connected.
+First, check for the Alligator Pricing MCP connector. Verify its server URL is https://heyalligator.ai/mcp. If it uses the former address, ask the workspace owner to update it before reconnecting. If sign-in is needed, show the native Connect action if available. Otherwise give me one clickable next step at https://chatgpt.com/plugins to find Alligator Pricing MCP. If my workspace blocks it, tell me who can enable it. Pause until connected.
 Once connected, inspect the available tools and call only get_current_account. Verify crm:access, the authorized account, and the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are enabled in ChatGPT. Report unverified items as pending and give one next step. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change account data.
 ```
 
@@ -18,7 +18,7 @@ Once connected, inspect the available tools and call only get_current_account. V
 
 ```text
 Set up Alligator Pricing MCP in Claude Cowork only. Use Claude Connectors even if you can access files or a terminal. Do not run commands or download Skills before connecting.
-First, check for the Alligator Pricing MCP connector and reuse it if present. Verify its server URL is https://heyalligaror.ai/mcp. If it points to the former address, have the owner update the connection before reconnecting. If sign-in is needed, offer Connect if available. For a missing connector, link to https://claude.ai/customize/connectors and tell me to add https://heyalligaror.ai/mcp, keep the detected Claude OAuth client (CIMD), and approve sign-in. If adding it requires an owner, tell me. If Claude requires Anthropic account verification before it can reply, mark tool verification as pending. Pause until connected.
+First, check for the Alligator Pricing MCP connector and reuse it if present. Verify its server URL is https://heyalligator.ai/mcp. If it points to the former address, have the owner update the connection before reconnecting. If sign-in is needed, offer Connect if available. For a missing connector, link to https://claude.ai/customize/connectors and tell me to add https://heyalligator.ai/mcp, keep the detected Claude OAuth client (CIMD), and approve sign-in. If adding it requires an owner, tell me. If Claude requires Anthropic account verification before it can reply, mark tool verification as pending. Pause until connected.
 Once connected, inspect the available tools and call only get_current_account. Verify crm:access, the authorized account, and the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are enabled in Claude. Downloaded files alone do not count. Report unverified items as pending and give one next step. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change account data.
 ```
 
@@ -58,17 +58,17 @@ Use an existing approved connector when available. A prompt can start setup and 
 | App | First-time setup for the workspace owner or authorized user | OAuth client |
 | --- | --- | --- |
 | [ChatGPT web](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) | In workspace settings, add a custom MCP server with OAuth, scan its tools, test it and allow access for the intended users. | `alligator-mcp-chatgpt` |
-| [Claude Cowork](https://claude.com/docs/connectors/custom/add-unlisted) | In Claude Connectors, add `https://heyalligaror.ai/mcp`, keep the detected OAuth settings, then sign in and approve access. | **Claude’s OAuth client (CIMD)** |
+| [Claude Cowork](https://claude.com/docs/connectors/custom/add-unlisted) | In Claude Connectors, add `https://heyalligator.ai/mcp`, keep the detected OAuth settings, then sign in and approve access. | **Claude’s OAuth client (CIMD)** |
 
-Both connectors request `crm:access`. For ChatGPT, use **Alligator Pricing MCP**, URL `https://heyalligaror.ai/mcp`, and the pre-registered public OAuth client in the table. Confirm the callback is `https://chatgpt.com/connector_platform_oauth_redirect`. For a new Claude connection, only paste the URL. Reuse an approved Claude connection once it points to the current server URL. If the settings require a client secret, contact the administrator.
+Both connectors request `crm:access`. For ChatGPT, use **Alligator Pricing MCP**, URL `https://heyalligator.ai/mcp`, and the pre-registered public OAuth client in the table. Confirm the callback is `https://chatgpt.com/connector_platform_oauth_redirect`. For a new Claude connection, only paste the URL. Reuse an approved Claude connection once it points to the current server URL. If the settings require a client secret, contact the administrator.
 
 ### Share the three Skills
 
 Review each download before installation. Use [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) to upload or share each Skill where supported. Enable each Skill for the target workspace. A connector alone does not install Skills.
 
-- [alligator-decorator 1.2.18](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.18.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.18.zip.sha256)
-- [alligator-project-pricing 1.2.18](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.18.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.18.zip.sha256)
-- [alligator-supplier-sku 1.2.18](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.18.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.18.zip.sha256)
+- [alligator-decorator 1.2.19](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.19.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.19.zip.sha256)
+- [alligator-project-pricing 1.2.19](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.19.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.19.zip.sha256)
+- [alligator-supplier-sku 1.2.19](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.19.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.19.zip.sha256)
 
 The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
@@ -115,7 +115,9 @@ Use Windows, macOS or Linux with Python 3.9+ and the selected CLI installed. On 
 
 ### Reconnect after the domain change
 
-Verify that the configured server URL is `https://heyalligaror.ai/mcp`. For a managed cloud connector, an administrator may need to update or recreate it. Sign in again after updating the server URL.
+Use v1.2.19 or later. If you installed v1.2.18, update the existing local connection to the current server URL and sign in again.
+
+Verify that the configured server URL is `https://heyalligator.ai/mcp`. For a managed cloud connector, an administrator may need to update or recreate it. Sign in again after updating the server URL.
 
 For a local installation, the installer registers `alligator-pricing` and prompts for authorization. If you previously installed `alligator-crm`, verify the new connection in `/mcp` before removing that old entry in your client settings. The installer leaves the previous connection in place.
 
