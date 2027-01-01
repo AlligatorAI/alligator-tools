@@ -14,8 +14,8 @@ import tempfile
 
 PACKAGE = Path(__file__).resolve().parents[1]
 PLUGIN = PACKAGE / "plugins/alligator-ai"
-SERVER = "alligator-crm"
-URL = "https://alligatorcrm.com/mcp"
+SERVER = "alligator-pricing"
+URL = "https://heyalligaror.ai/mcp"
 helpers = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))
 installer_command = helpers["installer_command"]
 FILES = ("alligator-decorator/SKILL.md", "alligator-decorator/references/field-mapping.md",
@@ -272,7 +272,7 @@ def main():
                     if result not in (0, 3):
                         return 1
                     print(f"{client}: session verification pending. In the target project, discover "
-                          "alligator-crm and call only get_current_account using the conversation's own MCP. "
+                          "alligator-pricing and call only get_current_account using the conversation's own MCP. "
                           "If unavailable, open a fresh session once. Missing MCP access alone does not prove expired OAuth.")
                     code = max(code, result)
             except OSError as exc:

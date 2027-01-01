@@ -10,7 +10,7 @@ Choose the app where you want to use Alligator. Copy only its message into a con
 
 ```text
 Set up Alligator Pricing MCP in ChatGPT only. Stay in this chat. Do not inspect local files, run commands or request computer permissions.
-First, check for the Alligator Pricing MCP connector. If sign-in is needed, show the native Connect action if available. Otherwise give me one clickable next step at https://chatgpt.com/plugins to find Alligator Pricing MCP. If my workspace blocks it, tell me who can enable it. Pause until connected.
+First, check for the Alligator Pricing MCP connector. Verify its server URL is https://heyalligaror.ai/mcp. If it uses the former address, ask the workspace owner to update it before reconnecting. If sign-in is needed, show the native Connect action if available. Otherwise give me one clickable next step at https://chatgpt.com/plugins to find Alligator Pricing MCP. If my workspace blocks it, tell me who can enable it. Pause until connected.
 Once connected, inspect the available tools and call only get_current_account. Verify crm:access, the authorized account, and the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are enabled in ChatGPT. Report unverified items as pending and give one next step. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change account data.
 ```
 
@@ -18,7 +18,7 @@ Once connected, inspect the available tools and call only get_current_account. V
 
 ```text
 Set up Alligator Pricing MCP in Claude Cowork only. Use Claude Connectors even if you can access files or a terminal. Do not run commands or download Skills before connecting.
-First, check for the Alligator Pricing MCP connector and reuse it if present. If sign-in is needed, offer Connect if available. For a missing connector, link to https://claude.ai/customize/connectors and tell me to add https://alligatorcrm.com/mcp, keep the detected Claude OAuth client (CIMD), and approve sign-in. If adding it requires an owner, tell me. If Claude requires Anthropic account verification before it can reply, mark tool verification as pending. Pause until connected.
+First, check for the Alligator Pricing MCP connector and reuse it if present. Verify its server URL is https://heyalligaror.ai/mcp. If it points to the former address, have the owner update the connection before reconnecting. If sign-in is needed, offer Connect if available. For a missing connector, link to https://claude.ai/customize/connectors and tell me to add https://heyalligaror.ai/mcp, keep the detected Claude OAuth client (CIMD), and approve sign-in. If adding it requires an owner, tell me. If Claude requires Anthropic account verification before it can reply, mark tool verification as pending. Pause until connected.
 Once connected, inspect the available tools and call only get_current_account. Verify crm:access, the authorized account, and the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are enabled in Claude. Downloaded files alone do not count. Report unverified items as pending and give one next step. Show only “N tools available” for the tool count. Use the live Alligator catalog total and omit the count if unverified. Never request credentials or change account data.
 ```
 
@@ -58,17 +58,17 @@ Use an existing approved connector when available. A prompt can start setup and 
 | App | First-time setup for the workspace owner or authorized user | OAuth client |
 | --- | --- | --- |
 | [ChatGPT web](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) | In workspace settings, add a custom MCP server with OAuth, scan its tools, test it and allow access for the intended users. | `alligator-mcp-chatgpt` |
-| [Claude Cowork](https://claude.com/docs/connectors/custom/add-unlisted) | In Claude Connectors, add `https://alligatorcrm.com/mcp`, keep the detected OAuth settings, then sign in and approve access. | **Claude’s OAuth client (CIMD)** |
+| [Claude Cowork](https://claude.com/docs/connectors/custom/add-unlisted) | In Claude Connectors, add `https://heyalligaror.ai/mcp`, keep the detected OAuth settings, then sign in and approve access. | **Claude’s OAuth client (CIMD)** |
 
-Both connectors request `crm:access`. For ChatGPT, use **Alligator Pricing MCP**, URL `https://alligatorcrm.com/mcp`, and the pre-registered public OAuth client in the table. Confirm the callback is `https://chatgpt.com/connector_platform_oauth_redirect`. For a new Claude connection, only paste the URL. Keep any existing approved Claude connection. If the settings require a client secret, contact the administrator.
+Both connectors request `crm:access`. For ChatGPT, use **Alligator Pricing MCP**, URL `https://heyalligaror.ai/mcp`, and the pre-registered public OAuth client in the table. Confirm the callback is `https://chatgpt.com/connector_platform_oauth_redirect`. For a new Claude connection, only paste the URL. Reuse an approved Claude connection once it points to the current server URL. If the settings require a client secret, contact the administrator.
 
 ### Share the three Skills
 
 Review each download before installation. Use [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) to upload or share each Skill where supported. Enable each Skill for the target workspace. A connector alone does not install Skills.
 
-- [alligator-decorator 1.2.17](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.17.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.17.zip.sha256)
-- [alligator-project-pricing 1.2.17](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.17.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.17.zip.sha256)
-- [alligator-supplier-sku 1.2.17](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.17.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.17.zip.sha256)
+- [alligator-decorator 1.2.18](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.18.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-decorator-1.2.18.zip.sha256)
+- [alligator-project-pricing 1.2.18](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.18.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-project-pricing-1.2.18.zip.sha256)
+- [alligator-supplier-sku 1.2.18](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.18.zip) · [SHA-256](https://github.com/AlligatorAI/alligator-tools/raw/main/releases/alligator-supplier-sku-1.2.18.zip.sha256)
 
 The full desktop installer is for local Codex and Claude Code projects only. Some workspaces restrict custom connectors, Skills, writes or file uploads. Verify file handling separately before relying on PDF imports.
 
@@ -113,6 +113,12 @@ Use Windows, macOS or Linux with Python 3.9+ and the selected CLI installed. On 
 6. **Verify without saving data.** Follow [the checks below](#verify-update-or-uninstall). Compare all managed Skill files with the package manifest. Verify discovery in a fresh local session, including any project overrides. If the session cannot be refreshed here, give the short verification prompt below and mark discovery pending.
 7. **Keep the result short.** Report the package version, Skills verified out of three, MCP connection, OAuth scope, tool availability, the authorized account and public account/company references. Mark anything you could not verify as pending. Give one next step if needed. Never print credentials, raw account responses or numeric IDs.
 
+### Reconnect after the domain change
+
+Verify that the configured server URL is `https://heyalligaror.ai/mcp`. For a managed cloud connector, an administrator may need to update or recreate it. Sign in again after updating the server URL.
+
+For a local installation, the installer registers `alligator-pricing` and prompts for authorization. If you previously installed `alligator-crm`, verify the new connection in `/mcp` before removing that old entry in your client settings. The installer leaves the previous connection in place.
+
 ### Installer commands
 
 Local permission approval and account sign-in are separate steps. The host controls approval prompts. Run one command from the verified package directory. These commands are also available for manual installation.
@@ -141,7 +147,7 @@ Replace `codex` with `claude` for Claude Code. If the Python launcher is unavail
 
 On Windows the default Skill directories are `%USERPROFILE%\.agents\skills` for Codex and `%USERPROFILE%\.claude\skills` for Claude Code. A configured `CLAUDE_CONFIG_DIR` is respected. Run the installer in the same Windows or WSL environment as the client.
 
-Codex uses `~/.agents/skills/`. Claude Code uses `~/.claude/skills/` or its configured Skills directory. Alligator Pricing MCP uses the existing `alligator-crm` connection key in local clients. The installer reuses that connection. Sign in through the browser and approve `crm:access` for the authorized account. If Claude Code needs interactive sign-in, open `/mcp`, select `alligator-crm` and authenticate. If authorization was interrupted, retry for that client.
+Codex uses `~/.agents/skills/`. Claude Code uses `~/.claude/skills/` or its configured Skills directory. Alligator Pricing MCP registers as `alligator-pricing` in local clients. The installer reuses a matching connection under that name. Sign in through the browser and approve `crm:access` for the authorized account. If Claude Code needs interactive sign-in, open `/mcp`, select `alligator-pricing` and authenticate. If authorization was interrupted, retry for that client.
 
 ## Verify, update or uninstall
 
@@ -157,7 +163,7 @@ Replace codex with claude or both as needed. Install from a newer archive to upd
 
 Check with the latest package. The check compares the managed SKU instructions with this package and flags a Codex catalog that still offers the retired lookup_supplier_product tool. In the target project, start a fresh session and verify that the active SKU skill uses lookup_supplier_sku for capture and refresh. A project-local copy or an open session can still have different instructions.
 
-The standalone check never launches a login. To reconnect, run the installer for the affected client. Codex checks the live catalog and calls only `get_current_account`. When sign-in is required, the installer runs `codex mcp login alligator-crm --scopes crm:access` once, then verifies the account again. Claude Code uses its MCP connection status and may require interactive authentication through `/mcp`. Exit 0 on a Codex install or check verifies the separate process only. Exit 3 indicates that Claude Code reports Connected but still needs the session check below. In both cases, keep setup pending until the target conversation discovers the required catalog and calls get_current_account successfully. Other nonzero exits mean setup is incomplete. If a client failed, retry it separately.
+The standalone check never launches a login. To reconnect, run the installer for the affected client. Codex checks the live catalog and calls only `get_current_account`. When sign-in is required, the installer runs `codex mcp login alligator-pricing --scopes crm:access` once, then verifies the account again. Claude Code uses its MCP connection status and may require interactive authentication through `/mcp`. Exit 0 on a Codex install or check verifies the separate process only. Exit 3 indicates that Claude Code reports Connected but still needs the session check below. In both cases, keep setup pending until the target conversation discovers the required catalog and calls get_current_account successfully. Other nonzero exits mean setup is incomplete. If a client failed, retry it separately.
 
 Run from the target project using the path to the extracted script to detect project copies. The installer only warns about legacy or overlapping Skills. Review any custom edits before updating. Never remove a link or replace a customized Skill automatically. If a custom Skill blocks the update, run the same installer or check with `--mcp-only` (PowerShell `-McpOnly`) to finish the connection separately. Keep Skill verification pending. This option skips all Skill writes and checks.
 

@@ -83,9 +83,9 @@ def inspect(proc, timeout_seconds=50):
     proc.stdin.write('{"method":"initialized","params":{}}\n')
     thread = call(2, "thread/start", ephemeral=True, approvalPolicy="never",
                   sandbox="read-only")["thread"]["id"]
-    result = call(3, "mcpServerStatus/list", threadId=thread, serverName="alligator-crm",
+    result = call(3, "mcpServerStatus/list", threadId=thread, serverName="alligator-pricing",
                   detail="full")
-    matches = [x for x in result["data"] if x["name"] == "alligator-crm"]
+    matches = [x for x in result["data"] if x["name"] == "alligator-pricing"]
     if len(matches) != 1:
         sys.exit("Alligator Pricing MCP discovery incomplete. Check the active client configuration. No login attempted.")
     server = matches[0]
@@ -93,7 +93,7 @@ def inspect(proc, timeout_seconds=50):
         sys.exit(4)
     if "get_current_account" not in server.get("tools", {}):
         sys.exit("get_current_account unavailable in this catalog. Check MCP startup. No login attempted.")
-    data = call(4, "mcpServer/tool/call", threadId=thread, server="alligator-crm",
+    data = call(4, "mcpServer/tool/call", threadId=thread, server="alligator-pricing",
                 tool="get_current_account", arguments={})
     account = data.get("structuredContent")
     if not account:

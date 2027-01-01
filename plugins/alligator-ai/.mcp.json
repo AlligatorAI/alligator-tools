@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "alligator-crm": {
+    "alligator-pricing": {
       "type": "http",
-      "url": "https://alligatorcrm.com/mcp",
+      "url": "https://heyalligaror.ai/mcp",
       "oauth": {
         "clientId": "alligator-mcp-claude",
         "callbackPort": 19823,

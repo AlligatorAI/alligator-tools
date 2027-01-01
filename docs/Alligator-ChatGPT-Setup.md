@@ -4,6 +4,8 @@
 
 You’ll connect your Alligator account, install three Skills and run a read-only check. The connection lets ChatGPT use approved account tools. The Skills guide ChatGPT through decorator pricing, supplier products and project quotes.
 
+**Updating an existing connection?** Check that its server URL is `https://heyalligaror.ai/mcp`. If it uses the former address, update the connection or ask your workspace administrator to replace it, then sign in again.
+
 ## Before you start
 
 - Use ChatGPT **in a web browser**. Select the Business, Enterprise or Edu workspace where you want to use Alligator. Your workspace must allow custom MCP connections and Skills.
@@ -29,7 +31,7 @@ Use these values in the custom server form. Expand the OAuth settings if needed.
 | Setting | Value |
 | --- | --- |
 | Name | Alligator Pricing MCP |
-| Server URL | `https://alligatorcrm.com/mcp` |
+| Server URL | `https://heyalligaror.ai/mcp` |
 | Authentication | OAuth with a predefined public client and PKCE |
 | Client ID | `alligator-mcp-chatgpt` |
 | Client secret | Leave blank. If required, stop and contact your administrator. |
@@ -51,18 +53,18 @@ See [OpenAI’s custom MCP setup guide](https://help.openai.com/en/articles/1258
 
 ## Step 4. Download and install all three Skills
 
-Stay in the same ChatGPT workspace. Download each ZIP separately from the table below. The files come from the [AlligatorAI repository](https://github.com/AlligatorAI/alligator-tools/tree/main/releases), version **v1.2.17**. If your administrator has shared the Skills, use those copies instead.
+Stay in the same ChatGPT workspace. Download each ZIP separately from the table below. The files come from the [AlligatorAI repository](https://github.com/AlligatorAI/alligator-tools/tree/main/releases), version **v1.2.18**. If your administrator has shared the Skills, use those copies instead.
 
 | Download | What it helps you do |
 | --- | --- |
-| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.17.zip) | Read decorator price sheets and identify charges and factory rules. |
-| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.17.zip) | Identify suppliers and capture product details, prices and SKU information. |
-| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.17.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
+| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.18.zip) | Read decorator price sheets and identify charges and factory rules. |
+| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.18.zip) | Identify suppliers and capture product details, prices and SKU information. |
+| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.18.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
 
 1. Review the source and contents of each file. Keep the original ZIP files intact.
 2. Open **Plugins → Skills** in ChatGPT. Choose **Add → Upload from your computer**.
-3. Select `alligator-decorator-1.2.17.zip`. Review the prompts and approve installation if you trust the Skill.
-4. Repeat the upload and installation for `alligator-supplier-sku-1.2.17.zip` and `alligator-project-pricing-1.2.17.zip`.
+3. Select `alligator-decorator-1.2.18.zip`. Review the prompts and approve installation if you trust the Skill.
+4. Repeat the upload and installation for `alligator-supplier-sku-1.2.18.zip` and `alligator-project-pricing-1.2.18.zip`.
 
 **Using shared copies?** Under **Skills**, open **Shared with me** or **Shared by** your workspace. Open the **…** menu for each Skill and select **Install**. Skip any Skill you already installed.
 

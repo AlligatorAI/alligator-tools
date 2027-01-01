@@ -40,7 +40,7 @@ def require_local_runtime(runtime="auto"):
     # Positive signals only. A Linux shell, SSH or WSL alone does not imply cloud.
     if runtime == "cloud" or any(os.getenv(key, "").lower() in {"1", "true", "yes"}
            for key in ("CLAUDE_CODE_REMOTE", "CODEX_CLOUD", "CODEX_CLOUD_TASK")):
-        sys.exit("Cloud session detected. Local setup skipped. Connect https://alligatorcrm.com/mcp "
+        sys.exit("Cloud session detected. Local setup skipped. Connect https://heyalligaror.ai/mcp "
                  "in this workspace and enable the three Skills there. For Claude use "
                  "https://claude.ai/customize/connectors. Verify get_current_account in that session.")
 
