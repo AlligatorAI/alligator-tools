@@ -1,4 +1,6 @@
 """Exercise the public launchers with isolated fake clients. No network or user configuration."""
+import hashlib
+import zipfile
 import json
 import os
 from pathlib import Path
@@ -94,6 +96,7 @@ class Setup(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
         self.home = Path(self.folder.name)
+        self.existing_skills = set()
         for name in ("codex", "claude"):
             path = self.home / name
             path.write_text("#!" + sys.executable + "\n" + FAKE)
@@ -107,7 +110,9 @@ class Setup(unittest.TestCase):
         result = subprocess.run(["bash", str(ROOT / "bin" / (action+"-alligator-ai.sh")), "--client", client, "--runtime", "cli"],
                                 cwd=self.home, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=12)
         self.assertEqual(result.returncode, expected, result.stdout+result.stderr)
-        self.assertFalse(list(self.home.rglob("skills")))
+        self.assertEqual(set(self.home.rglob("SKILL.md")), self.existing_skills)
+        if not self.existing_skills:
+            self.assertFalse(list(self.home.rglob("skills")))
         if client == "codex" and expected == 0 and action != "uninstall":
             self.assertIn("Example Workspace." if scenario == "crm" else "Current account.", result.stdout)
         return log.read_text().splitlines()
@@ -159,6 +164,36 @@ class Setup(unittest.TestCase):
             self.assertEqual(result.returncode,1)
             self.assertIn(b"Cloud session detected",result.stderr)
             self.assertFalse((self.home/"events").exists())
+
+    def test_upgrade_preserves_custom_skills(self):
+        for base in (".agents", ".codex", ".claude"):
+            path = self.home / base / "skills/alligator-decorator/SKILL.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("custom")
+            self.existing_skills.add(path)
+        for client, expected in (("codex", 0), ("claude", 3)):
+            self.execute(client, expected=expected)
+            self.execute(client, "uninstall")
+            for path in self.existing_skills:
+                self.assertEqual(path.read_text(), "custom")
+
+    def test_v2_archive_and_public_copy(self):
+        manifest = json.loads((ROOT / "manifest.json").read_bytes())
+        version = manifest["version"]
+        self.assertTrue(version.startswith("2."))
+        name = "alligator-ai-" + version
+        archive = ROOT / "releases" / (name + ".zip")
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),
+                         archive.with_suffix(".zip.sha256").read_text().split()[0])
+        with zipfile.ZipFile(archive) as package:
+            self.assertCountEqual(package.namelist(), [name + "/" + f for f in [*manifest["files"], "manifest.json"]])
+            self.assertEqual(package.read(name + "/manifest.json"), (ROOT / "manifest.json").read_bytes())
+            for f, digest in manifest["files"].items():
+                payload = package.read(name + "/" + f)
+                self.assertEqual(payload, (ROOT / f).read_bytes(), f)
+                self.assertEqual(hashlib.sha256(payload).hexdigest(), digest, f)
+                if f.endswith((".md", ".json")):
+                    self.assertNotRegex(payload.decode(), r"(?i)\blite\b|alligator-ai-1\.")
 
     def test_no_local_skills(self):
         self.assertFalse(list((ROOT/"plugins").rglob("SKILL.md")))

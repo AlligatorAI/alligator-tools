@@ -53,7 +53,7 @@ Start a new conversation with Alligator Pricing MCP enabled. Ask for a read-only
 
 > Show my current Alligator account and available workflow tools. Do not start an import, change records or request shipping rates.
 
-Check the account and company. Look for `capture_supplier_sku` and `import_decorator_pricing`. Lite accounts with full access also have `price_project`. The connector returns instructions for each step. No local files or Skill downloads are required.
+Check the account and company. Look for `capture_supplier_sku` and `import_decorator_pricing`. Alligator Pricing accounts with full access also have `price_project`. The connector returns instructions for each step. No local files or Skill downloads are required.
 
 For multiple price sheets, list all originals at the start and upload each in order. Follow the upload link if your assistant cannot transfer the original. Sign in with the same Alligator account. After upload, return to the chat. If the assistant has paused, say “Continue my import.” To recover a task in a new conversation, ask for your active workflows and select the correct one.
 

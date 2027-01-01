@@ -8,7 +8,7 @@
       "name": "alligator-ai",
       "source": "./plugins/alligator-ai",
       "description": "Alligator Pricing MCP for supplier products, decorator pricing and project quotes",
-      "version": "2.0.0"
+      "version": "2.0.1"
     }
   ]
 }

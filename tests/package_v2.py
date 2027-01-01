@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 FILES = [
     "README.md", "docs/Alligator-ChatGPT-Setup.md", "docs/Alligator-Claude-Cowork-Setup.md",
     "bin/alligator-ai.py", "bin/check-alligator-ai.py", "bin/alligator-client.py",

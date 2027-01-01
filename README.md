@@ -10,6 +10,8 @@ Connect your Alligator account to work with supplier products, decorator price s
 
 Use `https://heyalligator.ai/mcp` with OAuth and the `crm:access` permission. Sign in to the intended company. Review the access request in your browser. Never send passwords, codes, OAuth links or tokens in chat.
 
+If upgrading from V1, disable the old Alligator Skills in your client. The V2 installer leaves existing local files intact.
+
 ## Local setup
 
 Paste this into **Codex or Claude Code** on the computer where you use Alligator.
@@ -37,7 +39,7 @@ In ChatGPT or Claude Cowork, use the linked web guide instead. The app controls 
 
 ## Terminal install
 
-Use a current Codex or Claude Code CLI and Python 3.9 or newer. [Download the MCP-only package](releases/alligator-ai-2.0.0.zip) and [checksum](releases/alligator-ai-2.0.0.zip.sha256). Extract the package and open a terminal in the folder containing `bin`. You can also run these commands from a checkout of this repository. Choose one client.
+Use a current Codex or Claude Code CLI and Python 3.9 or newer. [Download the MCP-only package](releases/alligator-ai-2.0.1.zip) and [checksum](releases/alligator-ai-2.0.1.zip.sha256). Extract the package and open a terminal in the folder containing `bin`. You can also run these commands from a checkout of this repository. Choose one client.
 
 **macOS or Linux**
 
@@ -65,7 +67,7 @@ If PowerShell scripts are restricted, use `py -3 -I .\bin\alligator-ai.py instal
 
 In the connected app, send this request.
 
-> Check Alligator Pricing MCP. Inspect the available tools and call only get_current_account. Use the returned productName when present, otherwise say “current account”. Show public ACC_ and ORG_ references, and whether crm:access is granted. Check for capture_supplier_sku, import_decorator_pricing, get_workflow_status and get_workflow_reference. For Lite, also check price_project. Do not start a workflow or change records.
+> Check Alligator Pricing MCP. Inspect the available tools and call only get_current_account. Before lookup, say “current account”. Use the returned productName when present, otherwise say “current account”. Show public ACC_ and ORG_ references, and whether crm:access is granted. Check for capture_supplier_sku, import_decorator_pricing, get_workflow_status and get_workflow_reference. For Alligator Pricing accounts with full access, also check price_project. Do not start a workflow or change records.
 
 If the tools are missing from the current conversation, open a new one with Alligator enabled. Confirm that the account and company match. A successful login alone does not verify the tool list.
 
