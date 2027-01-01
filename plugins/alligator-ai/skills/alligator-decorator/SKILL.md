@@ -5,6 +5,8 @@ description: Extract processing-factory price sheets (加工厂价目表、工�
 
 # Decorator price sheets → Alligator Pricing
 
+After publication, use get_decoration_method with the published version. In the same success reply include a clickable Markdown link for each verified method using its returned methodUrl. For a factory-only save use decoratorUrl from get_factory. Never link a draft, a source document or an upload URL as the method. If readback has no URL, say so without constructing a link or repeating the write.
+
 ## Live Alligator Pricing connection
 
 Before any Alligator Pricing task, discover the required Alligator MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.

@@ -57,14 +57,14 @@ Stay in the same ChatGPT workspace. Download each ZIP separately from the table 
 
 | Download | What it helps you do |
 | --- | --- |
-| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.20.zip) | Read decorator price sheets and identify charges and factory rules. |
-| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.20.zip) | Identify suppliers and capture product details, prices and SKU information. |
-| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.20.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
+| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.21.zip) | Read decorator price sheets and identify charges and factory rules. |
+| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.21.zip) | Identify suppliers and capture product details, prices and SKU information. |
+| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.21.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
 
 1. Review the source and contents of each file. Keep the original ZIP files intact.
 2. Open **Plugins → Skills** in ChatGPT. Choose **Add → Upload from your computer**.
-3. Select `alligator-decorator-1.2.20.zip`. Review the prompts and approve installation if you trust the Skill.
-4. Repeat the upload and installation for `alligator-supplier-sku-1.2.20.zip` and `alligator-project-pricing-1.2.20.zip`.
+3. Select `alligator-decorator-1.2.21.zip`. Review the prompts and approve installation if you trust the Skill.
+4. Repeat the upload and installation for `alligator-supplier-sku-1.2.21.zip` and `alligator-project-pricing-1.2.21.zip`.
 
 **Using shared copies?** Under **Skills**, open **Shared with me** or **Shared by** your workspace. Open the **…** menu for each Skill and select **Install**. Skip any Skill you already installed.
 

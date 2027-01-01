@@ -5,6 +5,8 @@ description: Capture supplier-wide data and product SKUs in Alligator Pricing fo
 
 # Supplier and SKU capture
 
+After a verified save, include a clickable Markdown link to the saved SKU using skuUrl from the tool result or get_supplier_sku. For a saved supplier profile use supplierUrl from get_supplier_profile. Include the links in the same success reply, even when continuing to pricing. Never substitute a supplier website, guess a URL or repeat a save to obtain a link.
+
 ## Live Alligator Pricing connection
 
 Before any Alligator Pricing task, discover the required Alligator MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.

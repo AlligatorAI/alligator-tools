@@ -5,6 +5,10 @@ description: Start or resume a project in Alligator Pricing. Add, copy or rename
 
 # Project pricing
 
+After verifying a write, include clickable Markdown links in the same success reply. Use the exact top-level projectUrl for a new project, productUrl for an added or copied product, and quoteUrl for the saved draft. For several products use the matching products[] row from get_project_pricing and link each saved draft separately. For a confirmed quote give the version number and label quoteUrl as the project’s latest quote. It is not a permanent snapshot of that version. Avoid duplicate links to the same URL.
+
+A preview is temporary. Say it has no saved link and never substitute an older quote or save just to obtain a link. If a successful write returns no URL, read back the exact record. If still unavailable, state that the save succeeded but the link is unavailable. Never guess a route or repeat a write for a link.
+
 ## Live Alligator Pricing connection
 
 Before any Alligator Pricing task, discover the required Alligator MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.
