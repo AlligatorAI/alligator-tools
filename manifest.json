@@ -3,8 +3,8 @@
   "displayName": "Alligator Pricing MCP",
   "version": "1.2.19",
   "files": {
-    "plugins/alligator-ai/skills/alligator-decorator/SKILL.md": "b649bc20469d0fd02fba77e3fc85a706ac21c3b35b5da3b0449771bb8db8e6be",
-    "plugins/alligator-ai/skills/alligator-decorator/references/field-mapping.md": "df114dfa9304d3fddfaea699c108fbbd63eeaf0389db9c1fad85576bfee4aa8b",
+    "plugins/alligator-ai/skills/alligator-decorator/SKILL.md": "552b6f3b7868a213c0f5181ce8ea977b0aff4674fef8fe63cd6678fb32ede3a2",
+    "plugins/alligator-ai/skills/alligator-decorator/references/field-mapping.md": "e8841c0165933474252612eac5d9664b4e9c7b8de2b046c9947b22244d615a15",
     "plugins/alligator-ai/skills/alligator-supplier-sku/SKILL.md": "66ba5de36465f8cbeb384dc7ac6fc6c0c57b2477d4bee4cc0daa73680ad4f905",
     "plugins/alligator-ai/skills/alligator-supplier-sku/pcna.py": "0cc339d9f0e81ee76c5d96c93da39e15716ab99673848719457be2d55aa34659",
     "plugins/alligator-ai/skills/alligator-project-pricing/SKILL.md": "896f8803127ae42f1945ad019e12e0febe7bb70133596f84d7becbfaba6a17d5",
@@ -17,7 +17,7 @@
     "bin/install-alligator-ai.ps1": "fcdaf320b0981373c74e006f74a716ec66203e2c9ffc21ef4300be3c72723118",
     "bin/check-alligator-ai.ps1": "5f3709da05590795ef6363b2801f2a3d729a3a52e00af5fedd79095b9543264b",
     "bin/uninstall-alligator-ai.ps1": "bb428afe9ca79101f69110f9f2c6e6bd280ed8b5b742fda846483f2cd3c2af7c",
-    "README.md": "f8e560f06e5d614df95c893f4baabf5aac0a55e04a92828cf67a766899463731",
+    "README.md": "772ec4510626c61ba2029b1b6d6f9006d985750b6be81ac5df9c6c89df348066",
     "plugins/alligator-ai/.mcp.json": "f3003c9e60fdb6f997deea79d290d9503a33973e1c29a3fc8274038fc884f84f",
     "plugins/alligator-ai/.claude-plugin/plugin.json": "81bb038b11b359c1c97af2663b60b4482b462de260d3aa7bb608251f624633c5",
     ".claude-plugin/marketplace.json": "dc2e29b02e87767522f29823cbf3adfdb73556bd02f7e839d0f307c973d92fce"

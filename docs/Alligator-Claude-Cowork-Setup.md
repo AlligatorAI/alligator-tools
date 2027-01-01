@@ -64,14 +64,14 @@ These links point to the [AlligatorAI v1.2.19 release files](https://github.com/
 
 | Download | What it helps you do |
 | --- | --- |
-| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.19.zip) | Read decorator price sheets and identify charges and factory rules. |
+| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.20.zip) | Read decorator price sheets and identify charges and factory rules. |
 | [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.19.zip) | Identify suppliers and capture product details, prices and SKU information. |
 | [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.19.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
 
 ### Upload one ZIP at a time
 
 1. Open [Plugins](https://claude.ai/plugins) in Claude’s sidebar. Select **Add → Upload plugin**. This option accepts a ZIP containing a Skill folder.
-2. Choose `alligator-decorator-1.2.19.zip` and follow the review prompts.
+2. Choose `alligator-decorator-1.2.20.zip` and follow the review prompts.
 3. Repeat for `alligator-supplier-sku-1.2.19.zip` and `alligator-project-pricing-1.2.19.zip`.
 4. Check **Your plugins** or [Your Skills](https://claude.ai/customize/skills/yours). Confirm that all three names match the table and each Skill is enabled.
 
