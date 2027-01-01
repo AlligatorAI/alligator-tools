@@ -41,7 +41,7 @@ def require_local_runtime(runtime="auto"):
     if runtime == "cloud" or any(os.getenv(key, "").lower() in {"1", "true", "yes"}
            for key in ("CLAUDE_CODE_REMOTE", "CODEX_CLOUD", "CODEX_CLOUD_TASK")):
         sys.exit("Cloud session detected. Local setup skipped. Connect https://heyalligator.ai/mcp "
-                 "in this workspace and enable the three Skills there. For Claude use "
+                 "in this workspace using OAuth. For Claude use "
                  "https://claude.ai/customize/connectors. Verify get_current_account in that session.")
 
 
