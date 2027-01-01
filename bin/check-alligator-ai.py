@@ -9,18 +9,12 @@ import time
 import subprocess
 import sys
 
-COMMON_REQUIRED = set("""get_current_account find_deals suggest_deal_customers get_deal get_deal_product find_factories get_factory create_company_factory
-get_factory_common_rules save_factory_common_rule sync_factory_common_data get_factory_terms save_factory_terms
-find_decoration_methods get_decoration_method prepare_decoration_source_upload
-complete_decoration_source_upload get_decoration_source_page preflight_decoration_method sync_decoration_method
-find_supplier_profiles get_supplier_profile submit_supplier_identity save_supplier_profile
-save_supplier_common_rule lookup_supplier_sku normalize_supplier_sku confirm_supplier_sku
-search_supplier_skus get_supplier_sku list_quote_versions get_quote_version""".split())
-LITE_REQUIRED = set("""get_project_context get_project_pricing get_product_pricing_options
-create_pricing_project update_pricing_project add_project_product update_project_product
-duplicate_project_product delete_project_product set_project_product_inclusion save_project_shipping
-save_project_pricing_defaults preview_product_pricing estimate_project_shipping save_product_pricing
-confirm_project_quote""".split())
+COMMON_REQUIRED = {"get_current_account", "capture_supplier_sku", "import_decorator_pricing",
+                   "get_workflow_status", "get_workflow_reference", "submit_workflow_evidence",
+                   "answer_workflow_questions", "cancel_workflow", "reconcile_workflow"}
+LITE_REQUIRED = {"price_project", "save_product_pricing", "estimate_project_shipping", "confirm_project_quote"}
+RETIRED = {"lookup_supplier_product", "lookup_supplier_sku", "normalize_supplier_sku",
+           "preview_product_pricing", "preflight_decoration_method"}
 
 
 def connection_error(error):
@@ -78,7 +72,7 @@ def inspect(proc, timeout_seconds=50):
                 return msg["result"]
         raise EOFError()
 
-    call(1, "initialize", clientInfo=dict(name="alligator_check", version="1"),
+    call(1, "initialize", clientInfo=dict(name="alligator_check", version="2"),
          capabilities=dict(experimentalApi=True))
     proc.stdin.write('{"method":"initialized","params":{}}\n')
     thread = call(2, "thread/start", ephemeral=True, approvalPolicy="never",
@@ -122,9 +116,8 @@ def inspect(proc, timeout_seconds=50):
     missing = required.difference(server["tools"])
     if missing:
         sys.exit("Missing tools: " + ", ".join(sorted(missing)) + ". Reconnect in /mcp.")
-    if "lookup_supplier_product" in server["tools"]:
-        sys.exit("Retired SKU tool lookup_supplier_product is still listed. Check the server version "
-                 "and reopen the session after the catalog updates.")
+    if RETIRED.intersection(server["tools"]):
+        sys.exit("Obsolete tools are still listed. Refresh the connection and check the server version.")
     account_id, company_id = account["accountId"], account["companyId"]
     if (type(account_id) is int and type(company_id) is int
             and account_id > 0 and company_id > 0):

@@ -1,8 +1,7 @@
-"""User-level installation. Only manage explicitly owned files."""
+"""Configure Alligator Pricing MCP using the native client and its browser OAuth flow."""
 from contextlib import contextmanager
 import argparse
 import errno
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,46 +17,6 @@ SERVER = "alligator-pricing"
 URL = "https://heyalligator.ai/mcp"
 helpers = runpy.run_path(str(Path(__file__).with_name("alligator-client.py")))
 installer_command = helpers["installer_command"]
-FILES = ("alligator-decorator/SKILL.md", "alligator-decorator/references/field-mapping.md",
-         "alligator-supplier-sku/SKILL.md", "alligator-supplier-sku/pcna.py", "alligator-project-pricing/SKILL.md")
-
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def save_all(changes):
-    # Stage every write first. A blocked directory must not leave untracked Skill files.
-    pending = {}
-    previous = {}
-    applied = []
-    try:
-        for path, data in changes.items():
-            previous[path] = path.read_bytes() if path.exists() else None
-            if previous[path] == data:
-                continue
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
-                pending[path] = Path(f.name)
-                f.write(data)
-        for path, temp in pending.items():
-            os.replace(temp, path)
-            applied.append(path)
-    except OSError:
-        for path in reversed(applied):
-            if path.is_symlink() or path.read_bytes() != changes[path]:
-                sys.exit("Installation interrupted. Review changed files before retrying.")
-            if previous[path] is None:
-                path.unlink()
-            else:
-                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
-                    pending[path] = Path(f.name)
-                    f.write(previous[path])
-                os.replace(f.name, path)
-        raise
-    finally:
-        for temp in pending.values():
-            temp.unlink(missing_ok=True)
 
 
 def check_local_access(result):
@@ -69,68 +28,7 @@ def check_local_access(result):
         raise PermissionError()
 
 
-def prepare(client, action):
-    root = (Path.home() / ".agents/skills" if client == "codex" else
-            Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude")) / "skills")
-    state = root / ".alligator-ai.json"
-    if state.is_symlink():
-        sys.exit("Unexpected state link.")
-    old = json.loads(state.read_text()) if state.exists() else {}
-    if action == "uninstall" and not old:
-        print(client, "has no managed installation.")
-        return
-    if action == "check" and not old:
-        sys.exit(client + " has no managed installation.")
-    manifest = json.loads((PACKAGE / "manifest.json").read_text())
-    version = manifest["version"]
-    if old and action == "install" and tuple(map(int, old["version"].split("."))) > tuple(map(int, version.split("."))):
-        sys.exit("A newer version is installed.")
-    changes = {}
-    for key in FILES:
-        path = root / key
-        if any(p.is_symlink() for p in (path, path.parent, root / key.split("/")[0])):
-            sys.exit("Refusing to change a linked skill: " + key)
-        expected = old.get("hashes", {}).get(key)
-        if path.exists():
-            if not expected or not path.is_file() or digest(path.read_bytes()) != expected:
-                sys.exit("Unmanaged or modified file preserved: " + str(path))
-        elif action == "check":
-            sys.exit("Missing file: " + key)
-        if action == "install":
-            data = (PLUGIN / "skills" / key).read_bytes()
-            if digest(data) != manifest["files"]["plugins/alligator-ai/skills/" + key]:
-                sys.exit("Damaged package: " + key)
-            changes[key] = data
-    if action == "uninstall":
-        for key in FILES:
-            if key in old["hashes"]:
-                (root / key).unlink(missing_ok=True)
-        state.unlink()
-        for directory in ("alligator-decorator/references", "alligator-decorator", "alligator-supplier-sku",
-                          "alligator-project-pricing"):
-            try:
-                (root / directory).rmdir()
-            except OSError:
-                pass
-        print(client, "skills removed. Shared MCP configuration and authorization preserved.")
-    elif action == "install":
-        updates = {root / key: data for key, data in changes.items()}
-        updates[state] = json.dumps(dict(version=version, hashes={k: digest(v) for k, v in changes.items()})).encode()
-        save_all(updates)
-        print(client, "skills installed", version)
-    else:
-        # A matching local manifest only proves that the installed copy hasn't changed.
-        sku = "alligator-supplier-sku/SKILL.md"
-        if old["hashes"][sku] != manifest["files"]["plugins/alligator-ai/skills/" + sku]:
-            sys.exit("SKU instructions differ from this package. Check the latest distribution "
-                     "and reopen the session after updating.")
-        for key in FILES:
-            if old["hashes"][key] != manifest["files"]["plugins/alligator-ai/skills/" + key]:
-                sys.exit("Managed Skill differs from this package: " + key)
-        print(client, "skills verified", old["version"])
-
-
-def status(client, command):
+def status(client, command, *, removing=False):
     args = command("mcp", "get", SERVER)
     if client == "codex":
         args.append("--json")
@@ -150,7 +48,9 @@ def status(client, command):
             return "configured"
     else:
         fields = dict(line.strip().split(": ", 1) for line in result.stdout.splitlines() if ": " in line)
-        if fields.get("URL") == URL and fields.get("Scope", "").lower().startswith("user"):
+        if fields.get("URL") in (URL, URL + " (HTTP)") and fields.get("Scope", "").lower().startswith("user"):
+            if removing:
+                return "configured"
             state = fields.get("Status", "")
             if re.fullmatch(r"[^a-zA-Z]*connected", state, re.I):
                 return "connected"
@@ -164,20 +64,26 @@ def connect(client, current, install, command):
     if current == "absent":
         if not install:
             sys.exit("Missing MCP connection.")
+        print(f"{client}: adding Alligator Pricing MCP. Sign in and approve access in the browser when it opens.",
+              flush=True)
         if client == "codex":
             args = ["add", SERVER, "--url", URL, "--oauth-client-id", "alligator-mcp-codex"]
         else:
             config = json.loads((PLUGIN / ".mcp.json").read_text())["mcpServers"][SERVER]
-            if config["url"] != URL:
-                sys.exit("Unexpected MCP URL.")
+            expected = {"clientId": "alligator-mcp-claude", "callbackPort": 19823, "scopes": "crm:access"}
+            if config != {"type": "http", "url": URL, "oauth": expected}:
+                sys.exit("Unexpected Claude MCP configuration.")
             args = ["add-json", "--scope", "user", SERVER, json.dumps(config)]
-        registration = subprocess.run(command("mcp", *args), capture_output=True, text=True, encoding="utf-8", errors="replace")
-        check_local_access(registration)
-        if registration.returncode:
-            sys.exit("MCP registration failed. Check the client configuration before signing in.")
-        current = status(client, command)
-        if current == "absent":
-            sys.exit("MCP registration failed.")
+        # Codex add may open the browser itself. Keep the native terminal attached.
+        if subprocess.run(command("mcp", *args)).returncode:
+            sys.exit("Setup interrupted. Check the CLI and browser before retrying. No automatic retry.")
+        if client == "claude":
+            # A new Claude entry needs login even before its first health probe succeeds.
+            current = "login-required"
+        else:
+            current = status(client, command)
+            if current == "absent":
+                sys.exit("MCP registration failed.")
     for attempt in range(2):
         if client == "codex":
             # Share the exact client and startup options across lookup, login and verification.
@@ -217,28 +123,15 @@ def isolated_directory():
             os.chdir(previous)
 
 
-def warn_conflicts(client, project):
-    home = Path.home()
-    if client == "codex":
-        roots = [home / ".agents/skills", Path(os.getenv("CODEX_HOME") or home / ".codex") / "skills"]
-        names = (".agents", ".codex")
-    else:
-        roots = [Path(os.getenv("CLAUDE_CONFIG_DIR") or home / ".claude") / "skills"]
-        names = (".claude",)
-    for parent in (project, *project.parents):
-        if parent == home:
-            break
-        for name in names:
-            folder = parent / name / "skills"
-            roots.append(folder)
-            for skill in {Path(f).parts[0] for f in FILES}:
-                if (folder / skill / "SKILL.md").is_file():
-                    print(f"{client}: project copy of {skill} detected. Verify the active version.")
-        if (parent / ".git").exists():
-            break
-    if any((root / "alligator-pricing" / "SKILL.md").is_file() for root in roots):
-        print(f"{client}: legacy alligator-pricing detected. Use alligator-project-pricing. "
-              "Do not fall back to local pricing. Existing files unchanged.")
+def remove_connection(client, current, command):
+    if current == "absent":
+        print(f"{client}: connection already absent.")
+        return
+    flags = ["--scope", "user"] if client == "claude" else []
+    result = subprocess.run(command("mcp", "remove", *flags, SERVER), capture_output=True, timeout=45)
+    if result.returncode or status(client, command, removing=True) != "absent":
+        sys.exit("Unable to verify removal. Check the connection in your client.")
+    print(f"{client}: removed the local connection. Revoke access separately in Alligator if needed.")
 
 
 def main():
@@ -246,35 +139,27 @@ def main():
     parser.add_argument("action", choices=["install", "check", "uninstall"])
     parser.add_argument("--client", choices=["codex", "claude", "both"], required=True)
     parser.add_argument("--runtime", choices=["auto", "cli", "desktop", "cloud"], default="auto")
-    parser.add_argument("--mcp-only", action="store_true", help="Leave customized Skills untouched and unverified.")
+    parser.add_argument("--mcp-only", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.mcp_only and args.action == "uninstall":
         parser.error("--mcp-only is for installation and checks only")
     helpers["require_local_runtime"](args.runtime)
-    project = Path.cwd()
     code = 0
     with isolated_directory():
         for client in (["codex", "claude"] if args.client == "both" else [args.client]):
             try:
                 step = "MCP configuration lookup"
-                if args.action != "uninstall":
-                    warn_conflicts(client, project)
-                    command = helpers["resolve_client"](client, args.runtime)
-                    current = status(client, command)
-                step = "user-level Skill files"
-                if args.mcp_only:
-                    print(f"{client}: MCP only. Skills unchanged and unverified.")
-                else:
-                    prepare(client, args.action)
-                if args.action != "uninstall":
-                    step = "MCP registration" if current == "absent" else "MCP client access"
-                    result = connect(client, current, args.action == "install", command)
-                    if result not in (0, 3):
-                        return 1
-                    print(f"{client}: session verification pending. In the target project, discover "
-                          "alligator-pricing and call only get_current_account using the conversation's own MCP. "
-                          "If unavailable, open a fresh session once. Missing MCP access alone does not prove expired OAuth.")
-                    code = max(code, result)
+                command = helpers["resolve_client"](client, args.runtime)
+                removing = args.action == "uninstall"
+                current = status(client, command, removing=removing)
+                if removing:
+                    remove_connection(client, current, command)
+                    continue
+                step = "MCP registration" if current == "absent" else "MCP client access"
+                result = connect(client, current, args.action == "install", command)
+                print(f"{client}: verify in the target conversation. Inspect the tool list and call only "
+                      "get_current_account. If missing, open a fresh session once.")
+                code = max(code, result)
             except OSError as exc:
                 if args.action != "install" or not (isinstance(exc, PermissionError) or exc.errno == errno.EROFS):
                     raise

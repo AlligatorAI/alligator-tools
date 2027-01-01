@@ -1,16 +1,14 @@
 # Set up Alligator Pricing MCP in Claude Cowork for the first time
 
-**Start with [Claude Connectors](https://claude.ai/customize/connectors).** You’ll add Alligator Pricing MCP as a custom web connector, sign in to your Alligator account and enable three Skills. You can do this without a public directory listing, a terminal or the Claude Code installer.
+**Start with [Claude Connectors](https://claude.ai/customize/connectors).** You’ll add Alligator Pricing MCP as a custom web connector and sign in to your Alligator account. You can do this without a public directory listing, a terminal or the Claude Code installer.
 
-The connector gives Cowork access to approved account tools. The Skills guide Cowork through decorator pricing, supplier products and project quotes. Set up the connection first so you can verify which account Cowork will use.
-
-**Updating an existing connection?** Check that its server URL is `https://heyalligator.ai/mcp`. If it uses the former address, update the connection or ask your workspace administrator to replace it, then sign in again.
+The connector gives Cowork access to approved account tools. Remote instructions guide Cowork through decorator pricing, supplier products and project quotes. Set up the connection first so you can verify which account Cowork will use.
 
 ## Before you start
 
 - Sign in to Claude with the same account and organization you use in **Cowork**. If you open a link in a browser, check that it uses the same account as your desktop app.
 - Have your Alligator Pricing sign-in ready. Confirm which company you intend to use.
-- You'll need access to Cowork, custom web connectors and Skills. Claude Free can add one custom connector. If your organization manages these settings, ask an owner for help with restricted steps.
+- You'll need access to Cowork and custom web connectors. Claude Free can add one custom connector. If your organization manages these settings, ask an owner for help with restricted steps.
 
 ## Step 1. Add a custom connector
 
@@ -26,7 +24,7 @@ Choose the path that matches your Claude account.
 
 You can send this request to your organization owner.
 
-> Please add `https://heyalligator.ai/mcp` as a custom web connector in our Claude organization. Keep Claude’s detected OAuth settings. Please allow me to connect my own account and either enable Skill uploads or share the three Skills in Step 4.
+> Please add `https://heyalligator.ai/mcp` as a custom web connector in our Claude organization. Keep Claude’s detected OAuth settings. Please allow me to connect my own account.
 
 ## Step 2. Configure Alligator Pricing MCP
 
@@ -49,67 +47,20 @@ Use the Alligator Pricing MCP connector in Claude Cowork. Call only get_current_
 
 **Continue when** the account check succeeds, the product matches your account and the company is correct. If you’re unsure about the public references, confirm them with your administrator. Never paste passwords, sign-in codes or access tokens into Cowork.
 
-## Step 4. Download and enable the three Skills
+## Step 4. Verify the workflow tools
 
-### Allow Skills in Claude
+Start a new conversation with Alligator Pricing MCP enabled. Ask for a read-only check.
 
-- **Individual users** — Open **Settings → Capabilities**. Enable **Code execution and file creation**, also called **Create and edit files** in some versions.
-- **Team and Enterprise users** — If Skills are unavailable, ask an owner to check **Organization settings → Plugins & skills → Policy**. The organization must allow Skills and cloud code execution and file creation.
+> Show my current Alligator account and available workflow tools. Do not start an import, change records or request shipping rates.
 
-If your organization already shared the Skills, open [Your Skills](https://claude.ai/customize/skills/yours), find the shared entries and turn them on. Skip the downloads for any Skills you already have.
+Check the account and company. Look for `capture_supplier_sku` and `import_decorator_pricing`. Lite accounts with full access also have `price_project`. The connector returns instructions for each step. No local files or Skill downloads are required.
 
-### Download the individual ZIP files
-
-These links point to the [AlligatorAI v1.2.20 release files](https://github.com/AlligatorAI/alligator-tools/tree/main/releases). Keep each ZIP intact. Review the source and contents before approving installation.
-
-| Download | What it helps you do |
-| --- | --- |
-| [alligator-decorator](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-decorator-1.2.21.zip) | Read decorator price sheets and identify charges and factory rules. |
-| [alligator-supplier-sku](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-supplier-sku-1.2.21.zip) | Identify suppliers and capture product details, prices and SKU information. |
-| [alligator-project-pricing](https://raw.githubusercontent.com/AlligatorAI/alligator-tools/main/releases/alligator-project-pricing-1.2.21.zip) | Prepare project pricing and quotes in Alligator Pricing. Automatic pricing requires the matching account access. |
-
-### Upload one ZIP at a time
-
-1. Open [Plugins](https://claude.ai/plugins) in Claude’s sidebar. Select **Add → Upload plugin**. This option accepts a ZIP containing a Skill folder.
-2. Choose `alligator-decorator-1.2.21.zip` and follow the review prompts.
-3. Repeat for `alligator-supplier-sku-1.2.21.zip` and `alligator-project-pricing-1.2.21.zip`.
-4. Check **Your plugins** or [Your Skills](https://claude.ai/customize/skills/yours). Confirm that all three names match the table and each Skill is enabled.
-
-**If your sidebar shows Customize**, use **Customize → Skills → + → Create skill → Upload a skill** for each ZIP instead. Use only one upload method. Attaching a ZIP to a Cowork conversation or saving a file card does not enable the Skill.
-
-See [Anthropic’s guide to uploading and enabling Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
-
-## Step 5. Verify the complete setup
-
-Start a new Cowork task in the same organization. Paste the following message.
-
-```text
-Verify my Alligator Pricing MCP setup in Claude Cowork. Inspect the available connector tools and call only get_current_account. Report the account’s product name, crm:access and the public ACC_ and ORG_ references. Check whether alligator-decorator, alligator-supplier-sku and alligator-project-pricing are enabled for this task. Mark anything you cannot inspect as unverified. Do not use a terminal, open local files, show raw responses, upload anything or change CRM data.
-```
-
-### What a successful check looks like
-
-- **Connection** — Cowork reaches Alligator Pricing MCP and returns the same account and company references as Step 3.
-- **Permissions** — The granted scope includes `crm:access`. Account permissions and organization policies still apply. Project pricing tools require automatic pricing access.
-- **Skills** — All three Skills are enabled. If Cowork cannot inspect the list, verify the toggles in Step 4 yourself.
-
-This check does not test file transfers, price sheet imports or write actions. Confirm that your workflow supports file uploads before relying on it for a live order.
+For multiple price sheets, list all originals at the start and upload each in order. Follow the upload link if your assistant cannot transfer the original. Sign in with the same Alligator account. After upload, return to the chat. If the assistant has paused, say “Continue my import.” To recover a task in a new conversation, ask for your active workflows and select the correct one.
 
 ## Troubleshooting
 
-| Symptom | Next step |
-| --- | --- |
-| No option to add a custom connector | Confirm your Claude organization. Ask an owner to add the web connector if your role is restricted. |
-| Claude says the URL already exists | Use the existing connection in Step 3. If it belongs to your organization, ask the owner to grant access. |
-| No sign-in window appears | Open the connector and click **Connect**. If it already shows as connected, run the account check in Step 3. |
-| Claude asks for a client ID or secret on a new connection | Check the URL in Step 2 and look for **Claude’s OAuth client (CIMD)**. If Claude still asks for credentials with that option selected, contact Alligator support. |
-| Sign-in fails or the wrong company appears | Stop before importing. Check the connection settings in Step 2 and sign in with the intended Alligator account. |
-| Claude says your account cannot receive replies | Complete Anthropic’s account verification from Claude, then repeat the read-only account check in Step 3. |
-| Cowork cannot see the tools | Verify the connector is enabled for the task. Start a new task in the same organization. Ask the owner to review access if the issue persists. |
-| ZIP files appear in the conversation only | Upload each ZIP through the menu in Step 4, then check its toggle. |
-| Another pricing Skill handles a quote | Name `alligator-project-pricing` explicitly in your request. Review any overlapping Skills before disabling them. |
-| Claude asks you to run a local installer | Stay in Cowork and use the web connector in Step 1. You do not need a command-line installation. |
+If the workflow tools are missing, refresh the connector’s tool list, check workspace permissions and reconnect with the intended account. If an operation has an unknown outcome, check the saved record before retrying.
 
 ## Disconnect Alligator Pricing MCP
 
-Open [Your connectors](https://claude.ai/customize/connectors/yours) and disconnect your Alligator account. In Alligator, open **MCP authorizations** and revoke the matching **Claude (claude.ai)** or existing **Claude Cowork** authorization. Disable the three Skills separately in Claude. Leave shared organization connections in place for other members.
+Disconnect the connector. In Alligator, open **MCP authorizations** and revoke the matching authorization.
