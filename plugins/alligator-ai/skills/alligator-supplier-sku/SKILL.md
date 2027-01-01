@@ -9,7 +9,9 @@ After a verified save, include a clickable Markdown link to the saved SKU using 
 
 ## Live Alligator Pricing connection
 
-Before any Alligator Pricing task, discover the required Alligator MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.
+Before lookup, say “current account”. In replies and progress updates, name the workspace only by the account’s `productName` from `get_current_account`. If missing, keep the wording neutral. Never turn version or capability codes into product names.
+
+Before any Alligator Pricing task, discover the required Alligator Pricing MCP tools in this conversation, including deferred tools, and call `get_current_account` here. Reuse a successful check within the same task and connection. A CLI check, another chat, a local Skill or a previous account is insufficient. If discovery fails, pause the affected workflow. Missing tools alone do not establish expired OAuth.
 
 In local Codex or Claude Code, check the active client's MCP status and try discovery in a fresh session in this project once if needed. For a cloud session, check its own remote connector and enabled Skills. Only reconnect for an explicit sign-in or scope error through the active client. Never loop sign-ins. If a separate check passes but this session fails, report session verification pending. Do not claim success.
 
